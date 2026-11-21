@@ -1,5 +1,7 @@
 # Adventure Files — System Architecture
 
+**Document scope:** The implemented full-stack architecture of `AlexandroLeao/rpg-character-creator`. Recorded status and historical checks below are dated snapshots, not a new deployment audit. See the [documentation index](README.md).
+
 - **Status:** Completed, owner-accepted portfolio MVP on `main` (application baseline `32bb63d`, November 5, 2026). Hosted authentication/CAPTCHA, deletion/re-registration, cross-account isolation and desktop/mobile QA were owner-reported as passed. Release acceptance and the free-tier recovery trade-off are documented in closed [Issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24); bounded security follow-up [#31](https://github.com/AlexandroLeao/rpg-character-creator/issues/31) is also closed.
 - **Product name:** Adventure Files
 - **Linked specs:** [Requirements](./requirements.md), [Catalog](./customization-catalog.md), [Product Experience](./product-experience.md).
@@ -556,7 +558,7 @@ flowchart LR
     C[Separate Docker smoke] --> I[Node 24 API container]
 ```
 
-The [full-stack suite](../e2e/README.md) creates disposable local users, uses real Auth and PostgreSQL, and cleans only its own accounts. It does not run the API container: the [separate Docker smoke](../api/README.md#local-docker-execution-r4) runs without credentials. No hosted services or live accounts are involved. The [OpenAPI contract](../api/openapi.json) documents the existing routes without generating runtime routes. The R2 no-store middleware precedes parsing/authentication on private namespaces; fixed error event identifiers avoid leaking request/provider details. The direct hosted HTTP confirmation is pending.
+The [full-stack suite](../e2e/README.md) creates disposable local users, uses real Auth and PostgreSQL, and cleans only its own accounts. It does not run the API container: the [separate Docker smoke](../api/README.md#optional-docker-smoke) runs without credentials. No hosted services or live accounts are involved. The [OpenAPI contract](../api/openapi.json) documents the existing routes without generating runtime routes. The R2 no-store middleware precedes parsing/authentication on private namespaces; fixed error event identifiers avoid leaking request/provider details. The direct hosted HTTP confirmation is pending.
 
 ## 12. Architectural Decisions
 

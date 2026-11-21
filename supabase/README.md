@@ -1,8 +1,8 @@
-# Supabase Database Foundation
+# Adventure Files — Supabase Database and RLS
 
-The database schema lives in version-controlled SQL migrations. Do not edit the hosted schema manually in the Table Editor or SQL Editor after adopting this workflow: changes applied directly to the hosted project bypass migration tracking.
+The database schema lives in version-controlled SQL migrations. This guide documents **Adventure Files database security and local verification only**. See the [documentation index](../docs/README.md) for the full project map. Do not edit the hosted schema manually through the dashboard: untracked changes bypass migration review.
 
-## What this change provides
+## Implemented Schema and Access Rules
 
 - `public.characters` references Supabase-managed `auth.users` and is limited to one row per account (`UNIQUE(user_id)`).
 - All eight character classes and eight customization fields are constrained to the [approved catalog](../docs/customization-catalog.md).
@@ -43,15 +43,11 @@ The suite reads local CLI credentials internally using `supabase status -o env`;
 
 The two integration tests are skipped during ordinary `npm test` runs unless `RUN_LOCAL_AUTH_INTEGRATION=1` is set. They must not be run against the hosted project.
 
-**Later verified CI evidence (November 4, 2026):** [Database Security Tests](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/41918531601) at `0b22f48` passed all **39 pgTAP assertions across 2 files**. The original job log and unchanged database files/workflow through `fea7ac8` were checked on November 12. No fresh local or hosted database tests were executed in that review. See the [post-MVP engineering baseline](../docs/post-mvp-engineering.md).
+**Dated CI verification (November 12, 2026):** [R4 main database workflow](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43233078236) passed all **39 pgTAP assertions across 2 files** on unchanged migrations. [R5 main E2E](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43235672788) applied both migrations in a fresh local Supabase stack and passed all three browser scenarios, including two-account isolation. The two opt-in API integration tests remain separate and skipped in default API CI. This is not a new hosted SQL inspection or backup verification.
 
-**Latest reported local verification (November 1, 2026):** 39 pgTAP assertions passed; 2 opt-in Express/Supabase integration tests passed; the API's standard suite passed 97 tests with 2 integration tests skipped by default. CI and final deployment-specific verification remain separate release gates.
+## Local Database and Container Verification
 
-**Current CI (November 12):** [R4 main database workflow](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43233078236) passed all **39 pgTAP assertions across 2 files** on unchanged migrations. [R5 main E2E](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43235672788) applied both migrations in a fresh local Supabase stack and passed all three browser scenarios, including two-account isolation. The two opt-in API integration tests remain separate and skipped in default API CI. This is not a new hosted SQL inspection or backup verification.
-
-## R4 — Isolated database validation with Docker
-
-The [API Docker image and smoke](../api/README.md#local-docker-execution-r4) are separate from the existing database test workflow. The latter starts isolated local PostgreSQL via Supabase CLI and runs the same version-controlled migrations and pgTAP assertions. For a full local Auth stack use `supabase start` from the root; for database-only CI the existing `supabase db start` is sufficient. Run `supabase test db` only against the local stack. No hosted schema or data is changed. The container smoke does not require or verify authenticated connections to the local Supabase gateway.
+The [API Docker image and smoke](../api/README.md#optional-docker-smoke) are separate from the existing database test workflow. The latter starts isolated local PostgreSQL via Supabase CLI and runs the same version-controlled migrations and pgTAP assertions. For a full local Auth stack use `supabase start` from the root; for database-only CI the existing `supabase db start` is sufficient. Run `supabase test db` only against the local stack. No hosted schema or data is changed. The container smoke does not require or verify authenticated connections to the local Supabase gateway.
 
 Stop your local stack with `supabase stop` when finished; do not delete volumes or reset a database that contains data you need. See the [official local development guide](https://supabase.com/docs/guides/local-development) for isolated network setup.
 

@@ -1,118 +1,69 @@
-# Adventure Files — Web Frontend
+# Adventure Files — Frontend
 
-Adventure Files is a retro pixel-art character-creation experience. This directory contains its React/TypeScript interface, built with Vite.
-
-The web app is part of the [Adventure Files full-stack repository](../README.md); its API lives in [`api/`](../api/README.md), while Supabase supplies authentication and PostgreSQL/RLS storage.
+The `web/` directory contains the React/TypeScript/Vite single-page application for Adventure Files. It presents a bilingual pixel-art character creator and authenticates users with **Supabase Auth**. Protected character operations use the Express API in [`api/`](../api/README.md); they do not write directly through a privileged browser client.
 
 ## Implemented Experience
 
-- Responsive Adventure Files START screen with original desktop/mobile artwork and reduced-motion support.
-- Supabase Auth email/password flows, recovery, session restoration, and PT/EN interface.
-- Signup-only expandable bilingual Terms of Use / Privacy Notice and an unchecked mandatory terms acknowledgement. This blocks the frontend signup until accepted; it is not an independently auditable server-side legal-consent record.
-- Guided creator with six stages: Identity, Origins, Equipment, Essence, Journey, and Final Review.
-- Eight character classes with original class artwork and ten character selections (class, name, ancestry, background, weapon, artifact, personality, aura, companion, motivation).
-- One saved character per account, with view, edit, and confirmation-based delete.
-- Compact authenticated dashboard: empty-state Create / Extras / Delete Account / Sign Out; saved-character Sign Out / Edit / Export / Delete / Extras, in PT/EN. Extras credits creator Alexandro Milhomes Leão and includes a short about section, inspirations, GitHub, and support email. AI-assisted workflow details are documented in the root README, not displayed in Extras.
-- Delete menu separates character deletion from irreversible password-reconfirmed account deletion; the backend route requires a server-only Supabase admin credential.
-- Browser-generated PNG Story/Status (1080 × 1920) and PNG Portrait (1080 × 1350) downloads from the **saved** character. The project favicon is reused in both export layouts.
+- Retro START screen, responsive artwork, reduced-motion-aware transitions and PT/EN UI.
+- Email/password signup, confirmation, login, recovery and per-tab session restoration.
+- Cloudflare Turnstile for configured authentication flows.
+- Six-stage creator with eight classes, explicit Final Review and saved draft handling.
+- One saved character per account; edit, delete and browser-export actions.
+- PNG **Story/Status (1080 × 1920)** and **Portrait (1080 × 1350)** exports from the saved character.
+- Extras/credits panel and password-reconfirmed self-service account deletion through the API.
 
-The application is a character creator, not a playable RPG. PDF and direct social publishing are outside the initial scope.
+PDF export, direct social publishing, gameplay and multiplayer are outside the implemented MVP.
 
-## Requirements
+## Local Setup
 
-- Node.js 24 and npm.
-- The Express API running on port 3000.
-- A configured Supabase project (URL and **publishable** key).
+**Requirements:** Node.js 24, npm, a configured Supabase project and the Express API on port 3000.
 
-## Development in GitHub Codespaces
-
-1. Install frontend dependencies (from this `web/` directory):
+From `web/`:
 
 ```bash
 npm ci
+cp .env.example .env.local
+npm run dev
 ```
 
-2. Create `web/.env.local` using `web/.env.example` as a template:
+Set only **public browser configuration** in `.env.local`:
 
-```env
+```dotenv
 VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_PUBLIC_KEY
-# Set only after allowing the exact hostname in Cloudflare Turnstile:
 VITE_TURNSTILE_SITE_KEY=YOUR_PUBLIC_TURNSTILE_SITE_KEY
 ```
 
-All three variables above are frontend-visible configuration; the Turnstile site key is optional for local development but required on hosted frontends when Supabase CAPTCHA enforcement is enabled. **Never** put a Supabase service-role/secret key, database password, or other privileged credential in any `VITE_` variable or committed file.
+The Turnstile site key must match an allowed hostname when CAPTCHA enforcement is enabled. Never place `SUPABASE_SECRET_KEY`, Supabase service-role keys, database passwords or SMTP credentials in `VITE_*` variables: Vite makes them visible to browser users.
 
-3. Start the Express API in a **separate Codespaces terminal**:
+Start the API separately using the [API guide](../api/README.md). Vite forwards development `/api` requests to `127.0.0.1:3000`; this proxy is **not** part of a production build.
 
-```bash
-cd /workspaces/rpg-character-creator/api
-node --env-file=.env --import tsx src/server.ts
-```
-
-The API needs its own `api/.env` configuration, documented in [the API README](../api/README.md).
-
-4. Start the frontend in another terminal:
+For a Codespaces forwarded port, from `web/` run:
 
 ```bash
-cd /workspaces/rpg-character-creator/web
 npm run dev -- --host 0.0.0.0 --port 5174
 ```
 
-Open the forwarded port `5174` from the Codespaces **Ports** tab.
-
-The Vite **development** proxy forwards `/api` requests to the Express server at `127.0.0.1:3000`. Production hosting needs a separate forwarding/routing rule; the Vite development proxy does not run inside a production build.
-
-### Turnstile configuration and production verification
-
-The initial CAPTCHA rollout has been implemented and merged into `main` through PRs #25 and #26. The owner reports successful PT/EN/mobile sign-in, signup, recovery and account-deletion/re-registration tests after authorizing the Vercel hostnames.
-
-1. In Cloudflare Turnstile, allow the stable `adventure-files-staging.vercel.app` hostname and any separate Preview hostname actually being tested. A new Vercel deployment URL can require a new hostname entry; never disable validation just to make a Preview work.
-2. Keep the **public** `VITE_TURNSTILE_SITE_KEY` in the appropriate Vercel environment(s); the Cloudflare **secret** belongs only in Supabase Authentication → Attack Protection. Never use any `VITE_` variable for a secret.
-3. Confirm that the stable Production frontend and Render API both serve the approved `main` build, and verify that Supabase CAPTCHA is **enabled**. Turning it off is an emergency troubleshooting measure, not the finished security configuration.
-4. The widget obtains a fresh single-use token for sign-in, signup, recovery, **and deletion confirmation**. The trusted API forwards the deletion proof during the fresh-password reauthentication; tokens are cleared/reset after requests. Never rely on the client widget alone without Supabase server-side enforcement.
-
-The hosted security/header checks, free-plan recoverability limitations and owner acceptance are documented in closed [Issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24) and follow-up [#31](https://github.com/AlexandroLeao/rpg-character-creator/issues/31).
+Open the forwarded port in the Codespaces Ports panel. Configure its exact origin in the API's `CORS_ORIGIN` when necessary.
 
 ## Commands
 
-Run from `web/`:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite |
+| `npm test` | Run Vitest/React Testing Library |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check and build |
+| `npm run preview` | Serve the built frontend locally; does not start the API |
 
-```bash
-npm test
-npm run lint
-npm run build
-```
+Frontend code and tests live under `src/`; static artwork, fonts and favicon live under `public/`. Session behavior is documented in [Session and Password Recovery](../docs/auth-session-recovery.md). The current UI does not keep a server-side legal-consent history merely because the signup checkbox is required.
 
-- `npm test`: Vitest and React Testing Library tests.
-- `npm run lint`: ESLint.
-- `npm run build`: TypeScript checks and Vite production build.
-- `npm run preview`: serve a locally built frontend for preview (does **not** start the API).
+## Deployment and Verification
 
-## Implementation Notes
+The [Vercel configuration](vercel.json) rewrites `/api/*` to the currently configured **staging-named** Render API and other app routes to `index.html`. Its `/reset-password` response includes a `noindex` header. The canonical and sharing metadata refer to the existing stable `adventure-files-staging.vercel.app` origin.
 
-- UI components, styling, and tests live in `src/`.
-- Supabase browser client and character API requests live in `src/lib/`.
-- Original artwork and `favicon.png` live in `public/`.
-- Browser registration/sign-in/recovery use Supabase Auth directly.
-- Protected character requests use `GET/PUT/DELETE /api/characters/me` with the verified account's access token.
-- Account deletion uses `DELETE /api/account/me`, with the current password and explicit confirmation. Its `SUPABASE_SECRET_KEY` must exist **only** in the API environment. The developer reported successful hosted PT/EN deletion and account isolation tests on November 4, using the privately configured backend; this is manual acceptance evidence, not an independent security assessment.
-- PNG generation uses browser Canvas, without uploading generated exports or including private account data.
+This is one accepted free-tier demo topology, **not independently isolated staging and production services**. Confirm Vercel deployment revision, Supabase Auth redirects, Turnstile server-side enforcement and actual API routing after environment changes; a successful build alone does not establish live authentication readiness.
 
-## Verification and Release
+**Historical evidence (2026-11-12):** [Frontend CI](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43227874332) passed **183 tests across 20 files**, lint and build. A separate [full-stack Playwright run](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43235672788) passed **three Chromium scenarios** on an isolated local stack. These results are dated and are not current production-site verification.
 
-**Latest verified frontend CI:** [Frontend Checks on November 12, 2026](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43227874332) at R1 merge `8c36830` passed **183 tests across 20 files**, ESLint and the production build. R2–R5 did not modify frontend source or dependencies. [Full-stack E2E on the R5 merge](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43235672788) passed **3 Chromium scenarios** against real Vite, Express and local Supabase, including six stages, persistence, editing, both PNG dimensions, sign-out/re-login, isolation, mobile and PT/EN. See [E2E instructions](../e2e/README.md) and the [engineering roadmap](../docs/post-mvp-engineering.md). No new hosted UX inspection or complete accessibility conformance claim is made.
-
-Developer-reported desktop/mobile, PT/EN, keyboard/reduced-motion, six-stage creator, save/edit/delete and PNG Story/Portrait QA passed. At merged `main` commit `0b22f48` on November 4, CI passed **180 frontend tests across 20 files**, **107 API tests** (2 opt-in integration tests skipped by default), frontend/API lint and builds, and database security/pgTAP. The creator also reported a successful desktop/mobile PT/EN signup-terms acceptance and real new-account creation test.
-
-On November 3–4, hosted staging testing confirmed the Vercel `/api` rewrite to Render and the `/reset-password` SPA fallback. The developer reported successful Gmail SMTP recovery, expired/used-code rejection, per-tab session isolation, and two-account ownership checks. Read-only hosted database migration/RLS checks also passed. These manual results are not equivalent to a formal penetration test or production-scale email certification.
-
-The approved zero-budget portfolio MVP uses the existing Vercel Hobby + Render Free + Supabase Free setup; the owner accepted its limitations in closed Issue #24. The API rewrite in `web/vercel.json` currently points to the staging Render service; do not assume the deployment already has a separate production backend. Verify the stable public URL and authentication redirect before publicity.
-
-The static `index.html` now has a descriptive title, meta description, Open Graph/Twitter sharing tags and an image URL referring to the existing original desktop title art. The canonical/og:url point to the stable hostname `https://adventure-files-staging.vercel.app/`; verify that Vercel Production serves the intended `main` commit after each future deployment. Revalidate the link preview and image crop if the public hostname or social metadata changes. The `/reset-password` response is configured with `X-Robots-Tag: noindex, nofollow` on Vercel; verify the live header after deployment. Do not index authenticated/private character data.
-
-See [the zero-budget release runbook](../docs/free-portfolio-release.md).
-
-PRs #23, #25, #26 and #27 were merged into `main`. The owner reported successful real-account authentication and account-deletion QA after enabling Turnstile. Hosted CAPTCHA/header/CORS evidence and accepted free-plan recovery limits were captured in closed [Issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24); recheck operational settings after relevant environment changes.
-
-See the [product experience](../docs/product-experience.md), [requirements](../docs/requirements.md), and [architecture](../docs/architecture.md) for the approved scope.
+See [System Requirements](../docs/requirements.md), [Product Experience](../docs/product-experience.md), [Engineering Evidence](../docs/post-mvp-engineering.md) and the [Documentation Index](../docs/README.md).

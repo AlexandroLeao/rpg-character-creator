@@ -1,5 +1,7 @@
 # Adventure Files — Data Model
 
+**Scope:** Adventure Files PostgreSQL schema, ownership policies and approved character data contract. Historical hosted checks below do not prove the state of any different database. See the [documentation index](../README.md).
+
 - **Project:** Adventure Files
 - **Document type:** Entity relationship and data persistence specification
 - **Status:** Implemented on `main` in the owner-accepted MVP; hosted schema/migration/RLS checks verified November 3–4, 2026. Initial release acceptance is recorded in closed Issue #24.

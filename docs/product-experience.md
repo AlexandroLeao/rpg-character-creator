@@ -1,5 +1,7 @@
 # Adventure Files — Product Experience and Visual Direction
 
+**Document purpose:** Detailed, owner-approved UI/UX reference for Adventure Files. Descriptions of desired visual behavior remain product requirements and do **not** authorize redesign, new animations or features. See the [documentation index](README.md).
+
 - **Project:** Adventure Files
 - **Document type:** Product experience and visual design specification
 - **Status:** Completed and owner-accepted in PT/EN on desktop/mobile (November 5, 2026). Subtle post-START glass-inspired finish and autofill-hover fix were merged in PRs #38/#39. The design is frozen; no further effects or animations are planned.

@@ -1,5 +1,7 @@
 # Adventure Files — Customization Catalog
 
+**Scope:** Approved classes, identifiers and six-stage choices for Adventure Files only. These contracts are implemented; future catalog proposals below are **not** authorized changes. See [System Requirements](requirements.md) and the [documentation index](README.md).
+
 - **Status:** Implemented on `main` in the owner-accepted MVP. Hosted migration/RLS and legacy-data compatibility evidence was recorded November 3–4, 2026; release Issue #24 is closed.
 - **Language:** Code, technical documentation, and stored identifiers use English. User-facing labels and messages support Portuguese and English.
 

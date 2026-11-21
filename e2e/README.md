@@ -1,6 +1,6 @@
-# Adventure Files — isolated full-stack Playwright
+# Adventure Files — Isolated Full-Stack Playwright
 
-This separate test package uses Playwright Chromium, the real Vite frontend, compiled Express API, and a disposable local Supabase Auth/PostgreSQL stack. It does not use hosted Vercel/Render/Supabase or modify production authentication/CAPTCHA. The Playwright version is locked to the same verified version used in the developer portfolio. Existing web Vitest, API Vitest/Supertest, API Docker and pgTAP workflows remain independent.
+This separate test package uses Playwright Chromium, the real Vite frontend, compiled Express API, and a disposable local Supabase Auth/PostgreSQL stack. It does not use hosted Vercel/Render/Supabase or modify production authentication/CAPTCHA. The Playwright version is pinned within this repository's `e2e/package.json` and lockfile. Existing web Vitest, API Vitest/Supertest, API Docker and pgTAP workflows remain independent.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ The test checks the existing PNG formats Story 1080 × 1920 and Portrait 1080 ×
 
 CI: [Full-stack E2E](../.github/workflows/full-stack-e2e.yml) starts and stops a fresh local Supabase stack on a standard GitHub Linux runner. It runs for changes to web, API, Supabase, e2e and the workflow itself. No registry publish, hosted data, paid service, or real account credentials.
 
-## Verified CI evidence — November 12, 2026
+## Historical CI Evidence — November 12, 2026
 
 - [Initial run](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43233773537): 2 passed, 1 failed at the final sign-out expectation after PNG verification. The existing app returns to PRESS START after reload/sign-out; only the test was corrected in `cf91a7d`.
 - [Corrected PR run](https://github.com/AlexandroLeao/rpg-character-creator/actions/runs/43234975048): all 3 passed in 8.6s, fresh local stack and cleanup passed.

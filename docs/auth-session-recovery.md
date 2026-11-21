@@ -1,4 +1,4 @@
-# Adventure Files — session isolation and safe password recovery
+# Adventure Files — Session Isolation and Password Recovery
 
 ## Application behavior
 
@@ -13,7 +13,7 @@
 ## Required deployment configuration
 
 1. Choose a stable HTTPS environment alias for staging (for example, `https://adventure-files-staging.vercel.app`), not a generated per-deployment Vercel preview URL. The alias must point to the intended tested frontend build.
-2. In Vercel's **Preview** environment set `VITE_AUTH_REDIRECT_ORIGIN` to that origin only. Redeploy after changes. Production must use its own reviewed origin and API/database configuration when public release is approved.
+2. Set `VITE_AUTH_REDIRECT_ORIGIN` for the relevant Vercel deployment to the intended stable, approved HTTPS origin and redeploy after a configuration change. The accepted free-tier demo currently uses a **single staging-named environment**; do not assume a separate production API/database exists. A new environment requires explicit origin, API, Auth and database review.
 3. In **Supabase Dashboard → Authentication → URL Configuration**, set **Site URL** to the intended stable app origin. Allow both the origin and its `/reset-password` path in **Redirect URLs**. Retain only development callback URLs that are still needed.
 4. In **Supabase Dashboard → Authentication → SMTP Settings**, configure a sender that can deliver recovery and confirmation messages. A dedicated Gmail account with an app password can be used for small staging tests; it is not a production email-delivery guarantee. Keep SMTP passwords in Supabase only, never in Vercel `VITE_*` variables or Git.
 5. In **Supabase Dashboard → Authentication → Emails → Reset password**, use the currently approved **one-time recovery code (OTP)** email. The user opens the app and enters the email address and code; the email link must not itself consume or verify the code. Example body:
@@ -43,7 +43,7 @@ The code still accepts previously issued `token_hash` recovery links and Supabas
 - These are developer-reported browser tests and SQL screenshots. They do **not** establish unlimited external email deliverability, absence of automated signup abuse, or a finished public-release security audit.
 - Before public open registration, confirm Supabase Auth rate limits, suitable bot protection, stable Vercel/Auth redirect origin, and a data/account deletion notice. The single free Gmail SMTP account can be throttled or blocked if abused. See [the free portfolio runbook](./free-portfolio-release.md).
 
-## Regression checklist (Preview only)
+## Regression Checklist (Disposable Test Accounts Only)
 
 - [ ] In a new browser tab A, sign into account A, refresh, and verify its own character remains visible.
 - [ ] Open a separate blank tab B by entering the app URL (not Duplicate Tab); sign into account B and verify its own character after reload.

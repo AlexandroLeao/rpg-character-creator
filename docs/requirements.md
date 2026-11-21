@@ -1,5 +1,7 @@
 # Adventure Files — System Requirements
 
+**Document purpose:** Preserve the owner-approved functional and non-functional specification for Adventure Files. Requirements phrased as `must` are normative rules, **not** proof that an independent test ran today. See the [documentation index](README.md).
+
 - **Project:** Adventure Files
 - **Document type:** Functional and non-functional requirements
 - **Status:** Approved functional specification implemented in the owner-accepted MVP (`32bb63d`, November 5, 2026). Release [#24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24) and bounded security review [#31](https://github.com/AlexandroLeao/rpg-character-creator/issues/31) are closed; optional maintenance work remains deferred.
