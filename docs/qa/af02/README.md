@@ -1,17 +1,21 @@
-# Adventure Files — AF-02 | pacote de revisão
+# Adventure Files - AF-02 | Review Package
 
-Repositório exclusivo: `AlexandroLeao/rpg-character-creator`. Jira AF-5 / GitHub #54.
+Repository: `AlexandroLeao/rpg-character-creator` only. Jira AF-5 / GitHub #54.
 
-- Coleção extraída sem alteração funcional do script executado em 26/11/2026 (22 requisições). A descrição interna histórica ainda diz "Not executed" porque preserva o artefato exato; o relatório de evidência registra a execução posterior.
-- Ambiente de exemplo com 11 valores vazios. Nunca preencher valores compartilhados com credenciais reais.
-- Scripts históricos de smoke e coleção: executar apenas em Cloud Shell descartável, sem containers ativos, com portas livres e espaço suficiente. O script clona `main` e interrompe se o HEAD for diferente de `d1167db`; não é um runner genérico para futuros commits. A AF-03 deverá eliminar essa restrição de baseline de forma controlada.
-- Nenhum arquivo de configuração de produção, chave, JWT, senha de conta real ou status do Supabase é incluído.
-- Newman utilizado apenas como executor da coleção AF-02. Não representa conclusão da AF-03.
+- Collection extracted without functional changes from the script executed on November 26, 2026 (22 requests). Its historical internal description still says "Not executed" because the exact artifact is preserved; the evidence report records the subsequent execution.
+- Example environment with 11 empty values. Never populate shared values with real credentials.
+- Historical smoke and collection scripts: run only in disposable Cloud Shell, with no running containers, free ports and sufficient disk space. The script clones `main` and stops if HEAD differs from `d1167db`; it is not a generic runner for future commits. AF-03 addresses this baseline restriction in a controlled manner.
+- No production configuration, key, JWT, real-account password or Supabase status output is included.
+- Newman was used only as the AF-02 collection executor. This alone did not complete AF-03.
 
-## Versionamento proposto
+## Version control
 
-Destino: `docs/qa/af02/` em branch de revisão dedicada, sem mudanças na API, banco, workflows ou hospedagem. Não realizar push/PR antes de revisar efeitos de preview na Vercel e aceitar a publicação.
+Published under `docs/qa/af02/` on the dedicated historical branch `test/af-02-postman` (commit `19919cf95cd48904ca20377cd27f8a53167918af`), without changes to the API, database, workflows or hosted infrastructure. The English documentation is maintained in the consolidated AF-03 branch. No merge or pull request is authorized by this record.
 
-## Reproduzir a evidência histórica
+## Historical execution
 
-No ambiente descrito, executar `bash AF02_CloudShell_Collection.sh`. O script baixa binários verificados por checksum, prepara o laboratório e limpa os arquivos temporários. Não usar dados existentes, não abrir portas públicas e não rodar limpeza global do Docker.
+The command used was `bash AF02_CloudShell_Collection.sh`. The script downloads checksum-verified binaries, prepares the laboratory and removes temporary files. Do not use existing data, expose public ports or perform global Docker cleanup.
+
+**Current restriction:** the historical Newman executor is not approved for new runs following the AF-03 dependency audit. Use the reviewed AF-03 Postman CLI runner for future regression testing, subject to its documented gates.
+
+See [execution evidence](EVIDENCE_2026-11-26.md).

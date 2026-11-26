@@ -1,27 +1,31 @@
-# AF-03 — executor Postman CLI 1.94.0 e evidências (26/11/2026)
+# AF-03 - Postman CLI 1.94.0 Runner and Evidence (November 26, 2026)
 
-Entrega técnica revisada, ainda sem publicação remota. Baseline `d1167db0551160bdb1d29d6bb5500025e04df0fc`. Coleção AF-02 inalterada. Jira AF-6 / GitHub #55.
+Reviewed technical delivery. Baseline: `d1167db0551160bdb1d29d6bb5500025e04df0fc`. The AF-02 collection is unchanged. Jira AF-6 / GitHub #55.
 
-## Resultado observado
+## Observed results
 
-- Windows: Node 24.22.2 e Postman CLI 1.94.0; preflight 3/3 e probe 3/3, com HTTP simulado local.
-- Cloud Shell: Docker 29.9.3, Node 24.22.3, npm 11.19.1, Supabase CLI 2.122.0 (checksums oficiais do Node e Supabase conferidos no terminal). Probe Linux 3/3.
-- Express compilado, Supabase Auth/PostgreSQL descartáveis; duas contas fictícias. Coleção real: 22/22 respostas, 65/65 asserções, zero falhas, zero ignoradas. Exit 0. Cleanup confirmado e `docker ps`/`jobs -l` sem entradas no terminal informado.
-- Newman 6.2.1 e 6.2.3: 19 entradas npm em cada (1 crítica, 12 altas, 6 moderadas); bloqueados como novos executores. A AF-02 histórica continua válida no escopo dos testes realizados.
-- Postman CLI: 6 pacotes npm fixados (wrapper e cinco binários opcionais por plataforma), auditoria npm 0 no dia do teste. Não equivale a auditoria interna do binário nem prova ausência de telemetria. `--report-events=false` e home temporário reduzem exposição; nenhuma garantia de isolamento de rede total.
+- Windows: Node 24.22.2 and Postman CLI 1.94.0; preflight 3/3 and report probe 3/3 against simulated local HTTP.
+- Cloud Shell: Docker 29.9.3, Node 24.22.3, npm 11.19.1, Supabase CLI 2.122.0 (official Node and Supabase checksums verified in terminal). Linux probe 3/3.
+- Compiled Express, disposable Supabase Auth/PostgreSQL and two synthetic accounts. Real collection: 22/22 responses, 65/65 assertions, zero failures, zero skipped assertions. Exit 0. Cleanup confirmed; `docker ps` and `jobs -l` had no entries in the supplied terminal output.
+- Newman 6.2.1 and 6.2.3: 19 npm findings each (1 critical, 12 high, 6 moderate); blocked as new executors. Historical AF-02 evidence remains valid within its tested scope.
+- Postman CLI: 6 pinned npm packages (wrapper and five optional platform binaries); zero npm audit findings on the test date. This is not an internal binary audit and does not establish absence of telemetry. `--report-events=false` and a temporary home reduce exposure; total network isolation is not guaranteed.
 
-## Reproduzir (somente mediante necessidade e revisão do custo)
+## Reproduction (only when necessary and after reviewing resource usage)
 
-O executor foi mantido byte a byte igual ao testado; `package-lock.json` é a cópia exata do lockfile gerado durante a execução aprovada. O caminho de reutilização do lockfile já existia em `run.sh`, mas ainda não foi executado novamente no laboratório. Não é necessária uma nova execução para preservar a evidência anterior.
+The runner remains byte-for-byte identical to the tested runner. `package-lock.json` is the exact lockfile generated during the successful run. The lockfile reuse path already existed in `run.sh` but has not been exercised again in the full laboratory. A new run is not required to preserve the previous evidence.
 
 ```bash
 bash run.sh d1167db0551160bdb1d29d6bb5500025e04df0fc
 ```
 
-Somente Linux descartável com Docker, pelo menos 7 GiB livres em /tmp, portas locais livres e sem containers ativos. Sem Web Preview, login Postman, projeto Supabase vinculado ou credenciais hospedadas. O runner verifica coleção e SHA, resolve ou reutiliza o lockfile, exige auditoria npm sem ocorrências, instala CLI sem lifecycle scripts e valida sua versão. Falhas de auditoria, de rede, de contagem ou de limpeza impedem aceite. Não contorne bloqueios. Não use `docker prune` nem `supabase stop --all`. Relatórios brutos e credenciais fictícias são temporários; compartilhe somente saídas sanitizadas.
+Use only disposable Linux with Docker, at least 7 GiB free in /tmp, free local ports and no running containers. No Web Preview, Postman login, linked Supabase project or hosted credentials. The runner checks the collection and SHA, resolves or reuses the lockfile, requires zero npm audit findings, installs the CLI without lifecycle scripts and validates its version. Audit, network, count or cleanup failures prevent acceptance. Do not bypass gates. Do not use `docker prune` or `supabase stop --all`. Raw reports and synthetic credentials are temporary; share only sanitized output.
 
-Testes offline: `node --test audit-gate.test.cjs evaluate.test.cjs`; `node check-lock.cjs package-lock.json`; `sha256sum -c collection.sha256`; `bash -n run.sh`. `evidence/` contém os cinco arquivos recebidos, sem alteração. `SHA256SUMS.txt` registra integridade do pacote. A data da auditoria não garante a mesma situação em execuções futuras.
+Offline checks: `node --test audit-gate.test.cjs evaluate.test.cjs`; `node check-lock.cjs package-lock.json`; `sha256sum -c collection.sha256`; `bash -n run.sh`. The five received evidence files in `evidence/` are unchanged. `SHA256SUMS.txt` records the integrity of this documentation revision and its artifacts. The audit date does not guarantee the same result in future runs.
 
-## CI e publicação
+## CI and publication
 
-Nenhum workflow novo foi instalado ou disparado. Integração manual futura deve ser revisada e aprovada antes de criar workflow, usar apenas `workflow_dispatch`, confirmar orçamento e disponibilidade de Docker, utilizar SHA explícito e preservar somente relatórios sanitizados. Não ligar gatilhos push/PR nem usar runner pago. Publicação em branch remota e merge na main dependem de autorização e avaliação de gatilhos Vercel/GitHub Actions. AF-03 continua aberta para versionamento remoto e aceite administrativo; AF-04 não iniciada.
+No new workflow was installed or triggered. Future manual CI must be reviewed and approved before creating a workflow, use only `workflow_dispatch`, verify budget and Docker availability, use an explicit SHA and preserve only sanitized reports. Do not enable push/PR triggers or use paid runners.
+
+AF-03 was published on `test/af-03-postman-cli` at commit `3ecde55360d6d7065f6964708462e23b79f217a2` and accepted on November 26, 2026. The post-push checks found 394 GitHub Actions runs (unchanged), no AF-03 Vercel deployments and unchanged main/production. Exact billed usage was not accessible. Jira AF-6 and GitHub #55 were closed; AF-04 was initiated. Main integration and a new full run with the frozen lockfile remain deferred. No merge or additional deployment is authorized by this record.
+
+See [Newman audit](NEWMAN_AUDIT.md). Original Portuguese documentation and the original package manifest remain available at the immutable delivery commit above.
