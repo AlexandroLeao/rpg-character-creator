@@ -1,0 +1,3 @@
+exit_code=0
+stack_attempted=1
+cleanup=confirmed

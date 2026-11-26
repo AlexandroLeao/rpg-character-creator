@@ -1,0 +1,8 @@
+{
+  "engine": "firefox",
+  "status": "PASSED",
+  "desktop": true,
+  "narrowViewport": true,
+  "mobileEmulation": false,
+  "version": "159.0"
+}

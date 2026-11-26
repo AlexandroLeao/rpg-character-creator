@@ -1,0 +1,64 @@
+{
+  "baseline": "d1167db0551160bdb1d29d6bb5500025e04df0fc",
+  "playwright": "1.65.0",
+  "ok": true,
+  "matrix": [
+    {
+      "engine": "chromium",
+      "exitCode": 0,
+      "ok": true,
+      "tests": [
+        {
+          "id": 1,
+          "status": "passed"
+        },
+        {
+          "id": 2,
+          "status": "passed"
+        },
+        {
+          "id": 3,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "exitCode": 0,
+      "ok": true,
+      "tests": [
+        {
+          "id": 1,
+          "status": "passed"
+        },
+        {
+          "id": 2,
+          "status": "passed"
+        },
+        {
+          "id": 3,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "exitCode": 0,
+      "ok": true,
+      "tests": [
+        {
+          "id": 1,
+          "status": "passed"
+        },
+        {
+          "id": 2,
+          "status": "passed"
+        },
+        {
+          "id": 3,
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

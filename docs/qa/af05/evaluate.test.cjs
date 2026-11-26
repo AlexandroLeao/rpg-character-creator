@@ -1,0 +1,5 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {evaluate}=require('./evaluate.cjs');
+const fresh=()=>({engine:'chromium',discovered:3,unknown:0,status:'passed',tests:[1,2,3].map(id=>({id,status:'passed',expectedStatus:'passed',retry:0}))});
+test('all cases and exit accepted',()=>assert.equal(evaluate('chromium',fresh(),0).ok,true));
+for(const [name,change,code] of [['failure',r=>r.tests[0].status='failed',0],['skipped',r=>r.tests[0].status='skipped',0],['retry',r=>r.tests[0].retry=1,0],['duplicate',r=>r.tests[0].id=2,0],['missing',r=>r.tests.pop(),0],['unknown',r=>r.unknown=1,0],['wrong engine',r=>r.engine='webkit',0],['expected failure',r=>r.tests[0].expectedStatus='failed',0],['exit',()=>{},1]])test(name,()=>{const r=fresh();change(r);assert.equal(evaluate('chromium',r,code).ok,false)});
+test('no raw error retained',()=>{const r=fresh();r.tests[0].status='failed';r.tests[0].category='secret-token';assert.ok(!JSON.stringify(evaluate('chromium',r,1)).includes('secret-token'));});

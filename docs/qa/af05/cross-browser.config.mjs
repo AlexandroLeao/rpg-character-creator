@@ -1,0 +1,5 @@
+import { defineConfig, devices } from '@playwright/test';
+const engine=process.env.AF05_ENGINE;
+const names={chromium:'Desktop Chrome',firefox:'Desktop Firefox',webkit:'Desktop Safari'};
+if(!Object.hasOwn(names,engine)||process.env.AF05_DISPOSABLE!=='YES_DISPOSABLE_ONLY'||process.env.E2E_LOCAL_SUPABASE_URL!=='http://127.0.0.1:54321'||process.env.VITE_SUPABASE_URL!=='http://127.0.0.1:54321'||process.env.SUPABASE_URL!=='http://127.0.0.1:54321'||process.env.VITE_TURNSTILE_SITE_KEY!==''||!process.env.E2E_LOCAL_ADMIN_KEY)throw Error('Disposable local configuration required');
+export default defineConfig({testDir:'./tests',testMatch:'adventure.spec.mjs',timeout:120000,expect:{timeout:15000},fullyParallel:false,workers:1,retries:0,forbidOnly:true,reporter:[['./matrix-reporter.cjs']],use:{...devices[names[engine]],browserName:engine,baseURL:'http://127.0.0.1:5173',reducedMotion:'reduce',trace:'off',screenshot:'off',video:'off',acceptDownloads:true,serviceWorkers:'block',headless:true},projects:[{name:engine}]});

@@ -1,0 +1,8 @@
+{
+  "engine": "webkit",
+  "status": "PASSED",
+  "desktop": true,
+  "narrowViewport": true,
+  "mobileEmulation": true,
+  "version": "27.2"
+}

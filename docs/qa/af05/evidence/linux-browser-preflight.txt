@@ -1,0 +1,8 @@
+Owner-supplied terminal excerpt, 2026-11-26 (normalized; no credentials or home paths).
+Node 24.22.3; npm 11.19.1; Playwright 1.65.0; 3 dependencies; audit findings 0.
+Baseline lock Git blob 446f0b1e26b214c22e04c088660096c42141d23d
+Baseline lock SHA-256 c784c49a6ceb65596bb2309ff8c23a20dd17127a71bd28efd12f188c74140f71
+Chromium 158.0.8127.18: PASSED desktop, narrow viewport, mobile emulation.
+Firefox 159.0: PASSED desktop, narrow viewport; no mobile emulation.
+WebKit: FAILED at launch, SYSTEM_LIBRARY. Actual missing library names not retained by original probe.
+No application tests executed. Preflight blocked. Final cleanup marker not yet collected.

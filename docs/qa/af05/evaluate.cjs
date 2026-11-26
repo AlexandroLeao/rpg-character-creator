@@ -1,0 +1,4 @@
+const fs=require('node:fs');
+const engines=['chromium','firefox','webkit'];
+function evaluate(engine,r,exitCode){const rows=Array.isArray(r?.tests)?r.tests:[];const tests=[1,2,3].map(id=>{const hits=rows.filter(x=>x?.id===id),x=hits[0];const status=hits.length!==1?'MISSING_OR_DUPLICATE':['passed','failed','timedOut','skipped','interrupted'].includes(x.status)?x.status:'unknown';return {id,status,...(status==='passed'?{}:{category:['TIMEOUT','DOWNLOAD','ASSERTION','BROWSER_LAUNCH','OTHER'].includes(x?.category)?x.category:'UNCLASSIFIED'})};});const ok=engines.includes(engine)&&r?.engine===engine&&r.discovered===3&&r.unknown===0&&r.status==='passed'&&rows.length===3&&tests.every(t=>t.status==='passed')&&rows.every(x=>x.expectedStatus==='passed'&&x.retry===0)&&exitCode===0;return {engine,exitCode,ok,tests};}
+module.exports={evaluate};
