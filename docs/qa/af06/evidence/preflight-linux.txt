@@ -1,0 +1,9 @@
+2026-11-26 | Cloud Shell Ubuntu 24.04 x86_64
+APT approved: 29 newly installed, 5 targeted upgrades, 0 removals, exit 0; dpkg --audit empty.
+All nine required packages present. 9.9 GiB free before preflight.
+Node 24.22.3 (official checksum), npm 11.19.1; 5/5 audit gate tests.
+{"cypress":"16.3.0","packages":171,"vulnerabilities":0,"lockSha256":"a6b367701800d0d66b0a0839d78edca8bbc0397bc7c3110288ac6fcd6507b77f"}
+Cypress package and binary 16.3.0; Electron 43.8.4; bundled Node 24.22.1.
+{"status":"PASSED","cypress":"16.3.0","browser":"electron","browserVersion":"150.0.7871.250","tests":1,"passed":1,"failed":0,"skipped":0,"synthetic":true,"record":false}
+AF06 stage=complete exit=0 cleanup=confirmed
+Electron test browser deprecated. No application test executed during preflight.

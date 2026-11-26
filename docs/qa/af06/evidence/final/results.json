@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "cypress": "16.3.0",
+  "browser": "electron",
+  "browserVersion": "150.0.7871.250",
+  "tests": [
+    {
+      "id": 1,
+      "title": "validates name boundaries and creates with real persistence",
+      "status": "passed",
+      "kind": "real_persistence"
+    },
+    {
+      "id": 2,
+      "title": "cancels an edit then persists a deliberate update",
+      "status": "passed",
+      "kind": "real_persistence"
+    },
+    {
+      "id": 3,
+      "title": "shows a stubbed validation error without saving the draft",
+      "status": "passed",
+      "kind": "stubbed_write_real_read"
+    }
+  ]
+}

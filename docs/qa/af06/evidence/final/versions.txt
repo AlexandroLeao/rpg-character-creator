@@ -1,0 +1,4 @@
+Cypress package version: 16.3.0
+Cypress binary version: 16.3.0
+Electron version: 43.8.4
+Bundled Node version: 24.22.1

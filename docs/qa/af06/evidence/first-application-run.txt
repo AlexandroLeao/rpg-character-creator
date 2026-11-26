@@ -1,0 +1,1 @@
+2026-11-26: initial application run, exact baseline d1167db0551160bdb1d29d6bb5500025e04df0fc; 16/16 offline; audit zero; synthetic probe 1/1; local stack started. CY-01, CY-02, CY-03 failed_or_missing; application_tests exit 1. Raw detail omitted. Cleanup announced but run-status and Docker inventory still pending verification.

@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {evaluate,expected}=require('./evaluate.cjs');
+function valid(){return {cypressVersion:'16.3.0',browserName:'electron',browserVersion:'150.0.7871.250',totalTests:3,totalPassed:3,totalFailed:0,totalPending:0,totalSkipped:0,runs:[{tests:expected.map(t=>({title:['AF06 complementary UI',t],state:'passed',attempts:[{state:'passed'}]}))}]};}
+test('all expected cases',()=>assert.equal(evaluate(valid()).ok,true));
+for(const [label,change] of [['failed',r=>r.totalFailed=1],['pending',r=>r.totalPending=1],['skipped',r=>r.totalSkipped=1],['retry',r=>r.runs[0].tests[0].attempts.push({state:'passed'})],['duplicate',r=>r.runs[0].tests[1]=r.runs[0].tests[0]],['wrong browser',r=>r.browserName='chrome'],['wrong version',r=>r.cypressVersion='16.4.0'],['unknown',r=>r.runs[0].tests[0].title=['other']],['missing',r=>r.runs[0].tests.pop()]])test(label,()=>{const r=valid();change(r);assert.equal(evaluate(r).ok,false);});
+test('raw fields not retained',()=>{const r=valid();r.runs[0].tests[0].error='secret';assert.ok(!JSON.stringify(evaluate(r)).includes('secret'));});

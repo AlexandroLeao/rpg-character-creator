@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "cypress": "16.3.0",
+  "browser": "electron",
+  "browserVersion": "150.0.7871.250",
+  "tests": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "synthetic": true,
+  "record": false
+}

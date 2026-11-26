@@ -1,0 +1,21 @@
+{
+  "initialName": "Luna Cypress",
+  "editedName": "Luna Nova",
+  "cancelledName": "Discard Me",
+  "invalidNames": [
+    "A",
+    "  "
+  ],
+  "longName": "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+  "selection": {
+    "characterClass": "mage",
+    "ancestry": "elf",
+    "background": "scholar",
+    "weapon": "sword",
+    "artifact": "arcane-seal",
+    "personality": "brave",
+    "aura": "fire",
+    "companion": "owl",
+    "motivation": "protection"
+  }
+}

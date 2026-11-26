@@ -1,0 +1,8 @@
+2026-11-26 — diagnostic application attempt (owner terminal).
+Baseline d1167db0551160bdb1d29d6bb5500025e04df0fc.
+Cypress 16.3.0; Electron 150.0.7871.250; synthetic probe passed.
+Application: 3 total, 0 passed, 1 failed, 2 skipped, 0 pending; exit 1.
+CY-01 LOCATOR_OR_ACTION; CY-02 and CY-03 skipped.
+Checkpoints: hook-start, fixture-loaded, account-request, account-created, page-visited.
+Report af06-results.7x9GOszp; temporary cleanup announced, independent confirmation pending.
+Source review: App.tsx language control has aria-label="Português", visible text PT; Cypress text selector was incompatible. No evidence yet that this is the sole cause.
