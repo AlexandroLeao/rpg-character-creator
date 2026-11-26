@@ -1,0 +1,12 @@
+[
+  {
+    "file": "characters_rls.test.sql",
+    "passed": 24,
+    "planned": 24
+  },
+  {
+    "file": "characters_six_stage.test.sql",
+    "passed": 15,
+    "planned": 15
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "check": "unique-owner",
+    "status": "passed"
+  },
+  {
+    "check": "check-name-23514",
+    "status": "passed"
+  },
+  {
+    "check": "check-motivation-23514",
+    "status": "passed"
+  },
+  {
+    "check": "foreign-key-23503",
+    "status": "passed"
+  },
+  {
+    "check": "timestamp-trigger",
+    "status": "passed"
+  },
+  {
+    "check": "savepoint-rollback",
+    "status": "passed"
+  },
+  {
+    "check": "rls-own-only",
+    "status": "passed"
+  },
+  {
+    "check": "rls-update-zero",
+    "status": "passed"
+  },
+  {
+    "check": "rls-delete-zero",
+    "status": "passed"
+  },
+  {
+    "check": "ownership-42501",
+    "status": "passed"
+  },
+  {
+    "check": "rls-insert-42501",
+    "status": "passed"
+  },
+  {
+    "check": "anon-select-42501",
+    "status": "passed"
+  },
+  {
+    "check": "fk-cascade",
+    "status": "passed"
+  },
+  {
+    "check": "outer-rollback",
+    "status": "passed"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "postgres": "17.11",
+  "baseline_pgtap": 39,
+  "integrity_transaction_rls": 14,
+  "concurrency": 8,
+  "accounts": 12000,
+  "characters": 10000,
+  "benchmark_result_identical": true,
+  "index_removed": true,
+  "synthetic_rows_remaining": 0
+}

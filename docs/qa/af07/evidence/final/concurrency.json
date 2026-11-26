@@ -1,0 +1,45 @@
+[
+  {
+    "case": 10001,
+    "check": "uncommitted_invisible",
+    "status": "passed"
+  },
+  {
+    "case": 10001,
+    "check": "concurrent_insert_lock_timeout",
+    "sqlstate": "55P03",
+    "status": "passed"
+  },
+  {
+    "case": 10001,
+    "check": "duplicate_after_commit",
+    "sqlstate": "23505",
+    "status": "passed"
+  },
+  {
+    "case": 10001,
+    "check": "one_committed_character",
+    "status": "passed"
+  },
+  {
+    "case": 10002,
+    "check": "uncommitted_invisible",
+    "status": "passed"
+  },
+  {
+    "case": 10002,
+    "check": "concurrent_insert_lock_timeout",
+    "sqlstate": "55P03",
+    "status": "passed"
+  },
+  {
+    "case": 10002,
+    "check": "insert_after_rollback",
+    "status": "passed"
+  },
+  {
+    "case": 10002,
+    "check": "one_committed_character",
+    "status": "passed"
+  }
+]

@@ -60,7 +60,8 @@
       "test/af-03-postman-cli": false,
       "test/af-04-bdd": false,
       "test/af-05-playwright": false,
-      "test/af-06-cypress": false
+      "test/af-06-cypress": false,
+      "test/af-07-sql": false
     }
   }
 }

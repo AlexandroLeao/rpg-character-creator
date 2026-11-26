@@ -1,0 +1,56 @@
+{
+  "classes": [
+    {
+      "character_class": "bard",
+      "characters": 1250,
+      "class_rank": 1,
+      "share_percent": 12.5
+    },
+    {
+      "character_class": "cleric",
+      "characters": 1250,
+      "class_rank": 1,
+      "share_percent": 12.5
+    },
+    {
+      "character_class": "druid",
+      "characters": 1250,
+      "class_rank": 1,
+      "share_percent": 12.5
+    },
+    {
+      "character_class": "mage",
+      "characters": 1250,
+      "class_rank": 1,
+      "share_percent": 12.5
+    },
+    {
+      "character_class": "paladin",
+      "characters": 1250,
+      "class_rank": 1,
+      "share_percent": 12.5
+    },
+    {
+      "character_class": "ranger",
+      "characters": 1250,
+      "class_rank": 1,
+      "share_percent": 12.5
+    },
+    {
+      "character_class": "rogue",
+      "characters": 1250,
+      "class_rank": 1,
+      "share_percent": 12.5
+    },
+    {
+      "character_class": "warrior",
+      "characters": 1250,
+      "class_rank": 1,
+      "share_percent": 12.5
+    }
+  ],
+  "accounts": 12000,
+  "characters": 10000,
+  "accounts_without_character": 2000,
+  "latest_per_class": 8
+}

@@ -1,0 +1,107 @@
+{
+  "query": "class feed (experimental workload, not implemented app endpoint)",
+  "rows": 20,
+  "samples_per_phase": 3,
+  "results_identical": true,
+  "index_bytes": 516096,
+  "index_removed": true,
+  "owner_lookup": {
+    "execution_ms": 0.114,
+    "planning_ms": 0.816,
+    "shared_hit_blocks": 3,
+    "shared_read_blocks": 0,
+    "nodes": [
+      "Index Scan"
+    ],
+    "indexes": [
+      "characters_user_id_key"
+    ]
+  },
+  "before": {
+    "samples": [
+      {
+        "execution_ms": 2.397,
+        "planning_ms": 0.445,
+        "shared_hit_blocks": 206,
+        "shared_read_blocks": 0,
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Seq Scan"
+        ],
+        "indexes": []
+      },
+      {
+        "execution_ms": 2.276,
+        "planning_ms": 0.409,
+        "shared_hit_blocks": 206,
+        "shared_read_blocks": 0,
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Seq Scan"
+        ],
+        "indexes": []
+      },
+      {
+        "execution_ms": 2.311,
+        "planning_ms": 0.418,
+        "shared_hit_blocks": 206,
+        "shared_read_blocks": 0,
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Seq Scan"
+        ],
+        "indexes": []
+      }
+    ],
+    "median_execution_ms": 2.311,
+    "median_shared_blocks": 206
+  },
+  "after": {
+    "samples": [
+      {
+        "execution_ms": 0.131,
+        "planning_ms": 0.493,
+        "shared_hit_blocks": 6,
+        "shared_read_blocks": 0,
+        "nodes": [
+          "Limit",
+          "Index Only Scan"
+        ],
+        "indexes": [
+          "af07_experimental_class_created_id_idx"
+        ]
+      },
+      {
+        "execution_ms": 0.199,
+        "planning_ms": 0.503,
+        "shared_hit_blocks": 6,
+        "shared_read_blocks": 0,
+        "nodes": [
+          "Limit",
+          "Index Only Scan"
+        ],
+        "indexes": [
+          "af07_experimental_class_created_id_idx"
+        ]
+      },
+      {
+        "execution_ms": 0.137,
+        "planning_ms": 0.635,
+        "shared_hit_blocks": 6,
+        "shared_read_blocks": 0,
+        "nodes": [
+          "Limit",
+          "Index Only Scan"
+        ],
+        "indexes": [
+          "af07_experimental_class_created_id_idx"
+        ]
+      }
+    ],
+    "median_execution_ms": 0.137,
+    "median_shared_blocks": 6
+  }
+}

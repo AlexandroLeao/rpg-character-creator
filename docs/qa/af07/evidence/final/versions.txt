@@ -1,0 +1,6 @@
+baseline=d1167db0551160bdb1d29d6bb5500025e04df0fc
+supabase_cli=2.122.0
+Python 3.12.3
+Docker 29.9.3
+image=public.ecr.aws/supabase/postgres:17.11.0.006
+image_id=sha256:c141fd17ac6a76c4323e90b3aee8ff1a23d2e89e547c2b963cfadc309c079cc2
