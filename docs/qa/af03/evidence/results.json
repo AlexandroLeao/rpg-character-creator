@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "commit": "d1167db0551160bdb1d29d6bb5500025e04df0fc",
+  "runner": "postman-cli@1.94.0",
+  "cliExit": 0,
+  "scope": "disposable local integration",
+  "cases": [
+    {
+      "case": 1,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedAssertions": 2,
+      "assertions": 2,
+      "passed": true
+    },
+    {
+      "case": 2,
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 3,
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 4,
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 5,
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 6,
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 7,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedAssertions": 2,
+      "assertions": 2,
+      "passed": true
+    },
+    {
+      "case": 8,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedAssertions": 2,
+      "assertions": 2,
+      "passed": true
+    },
+    {
+      "case": 9,
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 10,
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 11,
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 12,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 13,
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "expectedAssertions": 4,
+      "assertions": 4,
+      "passed": true
+    },
+    {
+      "case": 14,
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "expectedAssertions": 4,
+      "assertions": 4,
+      "passed": true
+    },
+    {
+      "case": 15,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 16,
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 17,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 18,
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 19,
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 20,
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 21,
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "case": 22,
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "expectedAssertions": 3,
+      "assertions": 3,
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "requests": 22,
+  "assertions": 65,
+  "failedAssertions": 0,
+  "skipped": 0,
+  "failures": 0,
+  "ok": true
+}

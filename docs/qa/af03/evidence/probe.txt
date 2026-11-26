@@ -1,0 +1,9 @@
+POSTMAN_CLI_LAUNCHER=executavel
+POSTMAN_CLI_VERSION=1.94.0
+REPORT {"case":1,"hasRun":true,"executions":1,"http":200,"assertions":2,"assertionErrors":0,"assertionSkipped":0,"total":2,"failed":0,"pending":0,"failures":0,"requestCount":1,"responsePresent":true}
+PASS 1 health aprovado | HTTP recebidos=1 | exit=0
+REPORT {"case":2,"hasRun":true,"executions":1,"http":200,"assertions":2,"assertionErrors":1,"assertionSkipped":0,"total":2,"failed":1,"pending":0,"failures":1,"requestCount":1,"responsePresent":true}
+PASS 2 asserção intencionalmente incorreta | HTTP recebidos=1 | exit=1
+REPORT {"case":3,"hasRun":true,"executions":1,"http":null,"assertions":0,"assertionErrors":0,"assertionSkipped":0,"total":0,"failed":0,"pending":0,"failures":0,"requestCount":0,"responsePresent":false}
+PASS 3 bloqueio sem marcador | HTTP recebidos=0 | exit=0
+AF03 REPORT PROBE: 3/3 | alvo simulado local, sem Supabase ou dados reais
