@@ -1,0 +1,1201 @@
+{
+  "info": {
+    "name": "Adventure Files — AF-02 | QA local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Draft 0.1 based on api/openapi.json at d1167db0551160bdb1d29d6bb5500025e04df0fc. 22 ordered requests; 2 Supabase login prerequisites separate from the 5 Express operations. Not executed. Only fresh local disposable users; no hosted targets. Jira AF-5 / GitHub #54."
+  },
+  "item": [
+    {
+      "name": "01 — Health",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/health\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Contrato health\", () => { const b=pm.response.json(); pm.expect(b).to.deep.eql({status:\"ok\",service:\"rpg-character-creator-api\"}); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/health",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "02 — GET sem token",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "03 — GET token inválido",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{invalid_token}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "04 — PUT sem token",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"AF QA Alpha\",\n  \"characterClass\": \"mage\",\n  \"ancestry\": \"elf\",\n  \"background\": \"scholar\",\n  \"weapon\": \"staff\",\n  \"artifact\": \"moon-crystal\",\n  \"personality\": \"curious\",\n  \"aura\": \"arcane\",\n  \"companion\": \"owl\",\n  \"motivation\": \"knowledge\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 — DELETE personagem sem token",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "06 — DELETE conta sem token",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/account/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/account/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"fictional-placeholder\",\n  \"confirmation\": \"DELETE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 — Login local A",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:54321/auth/v1/token?grant_type=password\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"local_publishable_key\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: local_publishable_key\"); }",
+              "if (!pm.environment.get(\"email_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: email_a\"); }",
+              "if (!pm.environment.get(\"password_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: password_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) { const b=pm.response.json(); pm.test(\"Token e identidade presentes\", () => { pm.expect(b.access_token).to.be.a(\"string\").and.not.empty; pm.expect(b.user.email).to.eql(pm.environment.get(\"email_a\")); }); if (b.user?.email === pm.environment.get(\"email_a\")) pm.environment.set(\"token_a\",b.access_token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "apikey",
+            "value": "{{local_publishable_key}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:54321/auth/v1/token?grant_type=password",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email_a}}\",\n  \"password\": \"{{password_a}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 — Login local B",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:54321/auth/v1/token?grant_type=password\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"local_publishable_key\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: local_publishable_key\"); }",
+              "if (!pm.environment.get(\"email_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: email_b\"); }",
+              "if (!pm.environment.get(\"password_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: password_b\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) { const b=pm.response.json(); pm.test(\"Token e identidade presentes\", () => { pm.expect(b.access_token).to.be.a(\"string\").and.not.empty; pm.expect(b.user.email).to.eql(pm.environment.get(\"email_b\")); }); if (b.user?.email === pm.environment.get(\"email_b\")) pm.environment.set(\"token_b\",b.access_token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "apikey",
+            "value": "{{local_publishable_key}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:54321/auth/v1/token?grant_type=password",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email_b}}\",\n  \"password\": \"{{password_b}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09 — A sem personagem",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "10 — A cria personagem",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Personagem criado\", () => {const c=pm.response.json().character; pm.expect(c.name).to.eql(\"AF QA Alpha\"); pm.expect(c.id).to.be.a(\"string\"); pm.expect(c).not.to.have.property(\"user_id\"); pm.environment.set(\"character_a_id\",c.id);});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"AF QA Alpha\",\n  \"characterClass\": \"mage\",\n  \"ancestry\": \"elf\",\n  \"background\": \"scholar\",\n  \"weapon\": \"staff\",\n  \"artifact\": \"moon-crystal\",\n  \"personality\": \"curious\",\n  \"aura\": \"arcane\",\n  \"companion\": \"owl\",\n  \"motivation\": \"knowledge\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11 — B não enxerga personagem A",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_b\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_b}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "12 — A leitura",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Identidade preservada\", () => {const c=pm.response.json().character; pm.expect(c.id).to.eql(pm.environment.get(\"character_a_id\")); pm.expect(c.name).to.eql(\"AF QA Alpha\");});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "13 — A nome inválido",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));",
+              "pm.test(\"Validação de nome\", () => pm.expect(pm.response.json().details).to.have.property(\"name\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"X\",\n  \"characterClass\": \"mage\",\n  \"ancestry\": \"elf\",\n  \"background\": \"scholar\",\n  \"weapon\": \"staff\",\n  \"artifact\": \"moon-crystal\",\n  \"personality\": \"curious\",\n  \"aura\": \"arcane\",\n  \"companion\": \"owl\",\n  \"motivation\": \"knowledge\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "14 — A campo de propriedade proibido",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));",
+              "pm.test(\"Campo extra rejeitado\", () => pm.expect(pm.response.json().details).to.have.property(\"body\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"AF QA Alpha\",\n  \"characterClass\": \"mage\",\n  \"ancestry\": \"elf\",\n  \"background\": \"scholar\",\n  \"weapon\": \"staff\",\n  \"artifact\": \"moon-crystal\",\n  \"personality\": \"curious\",\n  \"aura\": \"arcane\",\n  \"companion\": \"owl\",\n  \"motivation\": \"knowledge\",\n  \"user_id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "15 — A edita personagem",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Mesmo personagem editado\", () => {const c=pm.response.json().character; pm.expect(c.id).to.eql(pm.environment.get(\"character_a_id\")); pm.expect(c.name).to.eql(\"AF QA Alpha Edited\");});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"AF QA Alpha Edited\",\n  \"characterClass\": \"mage\",\n  \"ancestry\": \"elf\",\n  \"background\": \"scholar\",\n  \"weapon\": \"staff\",\n  \"artifact\": \"moon-crystal\",\n  \"personality\": \"curious\",\n  \"aura\": \"arcane\",\n  \"companion\": \"owl\",\n  \"motivation\": \"knowledge\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "16 — B cria seu próprio personagem",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_b\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"B possui outro ID\", () => {const c=pm.response.json().character; pm.expect(c.name).to.eql(\"AF QA Beta\"); pm.expect(c.id).not.to.eql(pm.environment.get(\"character_a_id\")); pm.environment.set(\"character_b_id\",c.id);});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_b}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"AF QA Beta\",\n  \"characterClass\": \"mage\",\n  \"ancestry\": \"elf\",\n  \"background\": \"scholar\",\n  \"weapon\": \"staff\",\n  \"artifact\": \"moon-crystal\",\n  \"personality\": \"curious\",\n  \"aura\": \"arcane\",\n  \"companion\": \"owl\",\n  \"motivation\": \"knowledge\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "17 — A continua isolado de B",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"A mantém seu personagem\", () => {const c=pm.response.json().character; pm.expect(c.id).to.eql(pm.environment.get(\"character_a_id\")); pm.expect(c.name).to.eql(\"AF QA Alpha Edited\");});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "18 — B confirmação incorreta",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/account/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_b\"); }",
+              "if (!pm.environment.get(\"password_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: password_b\"); }",
+              "if (pm.environment.get(\"allow_local_deletes\") !== \"YES_DISPOSABLE_ONLY\") { pm.execution.skipRequest(); throw new Error(\"Exclusão local não autorizada no ambiente\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_b}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/account/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"{{password_b}}\",\n  \"confirmation\": \"CANCEL\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "19 — A exclui personagem",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }",
+              "if (pm.environment.get(\"allow_local_deletes\") !== \"YES_DISPOSABLE_ONLY\") { pm.execution.skipRequest(); throw new Error(\"Exclusão local não autorizada no ambiente\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Sem corpo\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "20 — A personagem ausente",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_a\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_a\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Erro JSON\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_a}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "21 — B permanece intacto",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/characters/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_b\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"B mantém seu ID\", () => pm.expect(pm.response.json().character.id).to.eql(pm.environment.get(\"character_b_id\")));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_b}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/characters/me",
+        "description": "Executar apenas no laboratório local descartável."
+      },
+      "response": []
+    },
+    {
+      "name": "22 — B exclui conta descartável",
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resolved = pm.variables.replaceIn(pm.request.url.toString());",
+              "if (resolved !== \"http://127.0.0.1:3000/api/account/me\") { pm.execution.skipRequest(); throw new Error(\"AF-02: URL fora do alvo local previsto\"); }",
+              "if (pm.environment.get(\"local_only\") !== \"ADVENTURE_FILES_DISPOSABLE\") { pm.execution.skipRequest(); throw new Error(\"Selecione o ambiente local descartável\"); }",
+              "if (!pm.environment.get(\"token_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: token_b\"); }",
+              "if (!pm.environment.get(\"password_b\")) { pm.execution.skipRequest(); throw new Error(\"Variável local ausente: password_b\"); }",
+              "if (pm.environment.get(\"allow_local_deletes\") !== \"YES_DISPOSABLE_ONLY\") { pm.execution.skipRequest(); throw new Error(\"Exclusão local não autorizada no ambiente\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Cache-Control no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.test(\"Sem corpo\", () => pm.expect(pm.response.text()).to.eql(\"\"));",
+              "if(pm.response.code===204) pm.environment.unset(\"token_b\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_b}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:3000/api/account/me",
+        "description": "Executar apenas no laboratório local descartável.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"{{password_b}}\",\n  \"confirmation\": \"DELETE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "invalid_token",
+      "value": "not-a-valid-jwt",
+      "type": "string"
+    }
+  ]
+}
