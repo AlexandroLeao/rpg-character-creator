@@ -1,0 +1,18 @@
+November 26, 2026 — owner-supplied sanitized terminal excerpt
+Baseline: d1167db0551160bdb1d29d6bb5500025e04df0fc
+Targeted removal of seven Supabase cache images restored 10G available; Docker inventory was empty before run.
+23/23 offline tests; fresh audit zero; Linux dry-run 6 scenarios, 24 Gherkin steps, 12 hooks; Chromium headless preflight passed; Express/Vite/Supabase started.
+AF04 application run failed; raw details omitted.
+Observed step statuses: {"PASSED":27,"FAILED":3,"SKIPPED":6}
+API-1 | Reject unauthorized character access | PASSED
+API-2 | Reject unauthorized character access | PASSED
+UI-1 | Review a six-stage draft and save explicitly | FAILED
+  {"item":"step-2","status":"FAILED","category":"LOCATOR_TIMEOUT","matcher":"toHaveValue","sourceLines":[65,97]}
+UI-2 | Cancel an edit and then save a deliberate update | FAILED
+  {"item":"step-2","status":"FAILED","category":"LOCATOR_TIMEOUT","matcher":"toHaveValue","sourceLines":[101]}
+UI-3 | Delete only after confirmation and keep the account | FAILED
+  {"item":"step-5","status":"FAILED","category":"LOCATOR_TIMEOUT","matcher":null,"sourceLines":[105]}
+UI-4 | Separate accounts cannot see each other's characters | PASSED
+Sanitized report: failure-diagnostics.json
+AF04 BLOCKED | stage=real_bdd | exit=1
+Cleanup verification pending.

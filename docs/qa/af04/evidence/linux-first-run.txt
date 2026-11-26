@@ -1,0 +1,13 @@
+2026-11-26 — Owner terminal, first AF-04 real execution (sanitized extract)
+Baseline: d1167db0551160bdb1d29d6bb5500025e04df0fc
+Node 24.22.3; npm 11.19.1; Docker 29.9.3; Supabase CLI 2.122.0.
+Frozen BDD lockfile: 90 packages, SHA-256 3be741bd579634effad92131aa4b61a3c0bf52e427312123bc266a71f5e97a9e; npm audit: 0.
+Offline tests: 15/15 passed.
+AF04 DRY: 6 scenarios | 24 Gherkin steps | 12 hooks | SKIPPED | exit 0
+Chromium headless preflight passed (158.0.8127.18, build 1254).
+TypeScript build passed. Disposable Supabase started; Express and Vite ready.
+AF04 application run failed; sensitive details omitted.
+Observed step statuses: {"PASSED":27,"FAILED":3,"SKIPPED":6}
+AF04 BLOCKED | stage=real_bdd | exit=1
+Temporary files removed; Docker images may remain cached.
+Original runner did not retain a per-scenario diagnostic. Cleanup status file and Docker state still require confirmation from the owner.

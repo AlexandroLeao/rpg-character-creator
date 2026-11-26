@@ -57,7 +57,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "test/af-03-postman-cli": false
+      "test/af-03-postman-cli": false,
+      "test/af-04-bdd": false
     }
   }
 }

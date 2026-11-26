@@ -1,0 +1,51 @@
+{
+  "mode": "real",
+  "scenarios": 6,
+  "gherkinSteps": 24,
+  "hooks": 12,
+  "total": 36,
+  "status": "PASSED",
+  "failed": 0,
+  "undefined": 0,
+  "ambiguous": 0,
+  "exitCode": 0,
+  "ok": true,
+  "results": [
+    {
+      "scenario": "Reject unauthorized character access",
+      "steps": 3,
+      "hooks": 2,
+      "status": "PASSED"
+    },
+    {
+      "scenario": "Reject unauthorized character access",
+      "steps": 3,
+      "hooks": 2,
+      "status": "PASSED"
+    },
+    {
+      "scenario": "Review a six-stage draft and save explicitly",
+      "steps": 5,
+      "hooks": 2,
+      "status": "PASSED"
+    },
+    {
+      "scenario": "Cancel an edit and then save a deliberate update",
+      "steps": 5,
+      "hooks": 2,
+      "status": "PASSED"
+    },
+    {
+      "scenario": "Delete only after confirmation and keep the account",
+      "steps": 5,
+      "hooks": 2,
+      "status": "PASSED"
+    },
+    {
+      "scenario": "Separate accounts cannot see each other's characters",
+      "steps": 3,
+      "hooks": 2,
+      "status": "PASSED"
+    }
+  ]
+}

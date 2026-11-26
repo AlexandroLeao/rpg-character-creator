@@ -1,0 +1,8 @@
+Source: owner-supplied PowerShell output, November 26, 2026.
+90 packages installed via npm ci --ignore-scripts.
+Cucumber 13.3.0
+6 scenarios (6 skipped)
+36 steps (36 skipped)
+0m 0.114s (0m 0.000s executing your code)
+exit_code=0
+Dry run only; no application behavior exercised.

@@ -1,0 +1,15 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { assess } = require('./dependency-gate.cjs');
+const lock=fs.readFileSync(path.join(__dirname,'package-lock.json'));
+const audit=JSON.parse(fs.readFileSync(path.join(__dirname,'evidence/audit-af04.json'),'utf8').replace(/^\uFEFF/,''));
+test('accepts the reviewed graph and clean audit',()=>assert.equal(assess(lock,audit).ok,true));
+test('rejects even a whitespace modification to the frozen lock',()=>assert.throws(()=>assess(Buffer.concat([lock,Buffer.from(' ')]),audit),/Unreviewed lockfile/));
+test('rejects audit with a high finding',()=>{const a=structuredClone(audit);a.metadata.vulnerabilities.high=1;a.metadata.vulnerabilities.total=1;a.vulnerabilities.example={severity:'high'};assert.throws(()=>assess(lock,a),/Audit/)});
+test('rejects incomplete severity metadata',()=>{const a=structuredClone(audit);delete a.metadata.vulnerabilities.low;assert.throws(()=>assess(lock,a),/Audit/)});
+test('rejects npm audit error reports',()=>assert.throws(()=>assess(lock,{error:{code:'EAI_AGAIN'}}),/Audit/));
+test('rejects mismatched audit dependency count',()=>{const a=structuredClone(audit);a.metadata.dependencies.total=89;assert.throws(()=>assess(lock,a),/Audit/)});
+test('rejects contradictory nonempty vulnerability entries',()=>{const a=structuredClone(audit);a.vulnerabilities.example={severity:'high'};assert.throws(()=>assess(lock,a),/Audit/)});
