@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="adventure.qa.FunctionalTest" tests="3" failures="0" errors="0" skipped="0" time="55.227"><testcase name="accountIsolation" classname="adventure.qa.FunctionalTest" time="32.452" /><testcase name="creationAndPersistence" classname="adventure.qa.FunctionalTest" time="14.431" /><testcase name="languageAndAuthentication" classname="adventure.qa.FunctionalTest" time="8.311" /></testsuite>

@@ -1,0 +1,12 @@
+T03: starting
+T03: A saved
+T03: B saved
+T03: passed
+T02: starting
+T02: login passed
+T02: six stages and save passed
+T02: passed
+T01: starting
+T01: sandbox confirmed
+T01: invalid login rejected
+T01: passed

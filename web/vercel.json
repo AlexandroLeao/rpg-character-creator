@@ -54,5 +54,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "test/af-09-selenium": false
+    }
+  }
 }

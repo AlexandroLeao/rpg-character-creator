@@ -1,0 +1,5 @@
+exit_code=0
+stage=complete
+application_attempted=1
+browser_attempted=1
+java_test_goal_attempted=1

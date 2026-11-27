@@ -1,0 +1,24 @@
+{
+  "tests": "3",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "55.227",
+  "cases": [
+    {
+      "name": "accountIsolation",
+      "time": "32.452",
+      "outcome": "passed"
+    },
+    {
+      "name": "creationAndPersistence",
+      "time": "14.431",
+      "outcome": "passed"
+    },
+    {
+      "name": "languageAndAuthentication",
+      "time": "8.311",
+      "outcome": "passed"
+    }
+  ]
+}

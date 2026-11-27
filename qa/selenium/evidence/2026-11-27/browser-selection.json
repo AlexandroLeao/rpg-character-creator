@@ -1,0 +1,8 @@
+{
+  "browser": "158.0.8127.88",
+  "driver": "158.0.8127.88",
+  "stable_reference": "158.0.8127.88",
+  "source": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json",
+  "chrome_url": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.88/linux64/chrome-linux64.zip",
+  "url": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.88/linux64/chromedriver-linux64.zip"
+}
