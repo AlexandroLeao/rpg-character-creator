@@ -1,0 +1,63 @@
+{
+  "alert_instances": 4,
+  "alerts": [
+    {
+      "alert_ref": "10020-1",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "Missing Anti-clickjacking Header",
+      "risk": "Medium",
+      "rule_id": "10020",
+      "url": "http://127.0.0.1:18709/"
+    },
+    {
+      "alert_ref": "10038-1",
+      "confidence": "High",
+      "method": "GET",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "risk": "Medium",
+      "rule_id": "10038",
+      "url": "http://127.0.0.1:18709/"
+    },
+    {
+      "alert_ref": "10036-2",
+      "confidence": "High",
+      "method": "GET",
+      "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+      "risk": "Low",
+      "rule_id": "10036",
+      "url": "http://127.0.0.1:18709/"
+    },
+    {
+      "alert_ref": "10021",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "X-Content-Type-Options Header Missing",
+      "risk": "Low",
+      "rule_id": "10021",
+      "url": "http://127.0.0.1:18709/"
+    }
+  ],
+  "by_risk": {
+    "High": 0,
+    "Informational": 0,
+    "Low": 2,
+    "Medium": 2
+  },
+  "expected_rule": "10020",
+  "history_urls": [
+    "http://127.0.0.1:18709/"
+  ],
+  "image_message_exclusions": 0,
+  "message_counts": {
+    "18709": 2
+  },
+  "mode": "safe",
+  "queue_remaining": 0,
+  "real_message_count": 1,
+  "scope_only": true,
+  "status": "PASSED",
+  "structural_urls": [],
+  "synthetic": true,
+  "zap": "2.17.0"
+}

@@ -1,0 +1,7 @@
+{
+  "active_scan": false,
+  "network_namespace": "loopback-only",
+  "probe_only": false,
+  "stage": "complete",
+  "status": "PASSED"
+}

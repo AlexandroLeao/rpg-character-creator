@@ -1,0 +1,28 @@
+{
+  "expected_http": 1,
+  "expected_real": [
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18709/"
+    }
+  ],
+  "image_exclusions": 0,
+  "message_matrix": "PASSED",
+  "observed_real": [
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18709/"
+    }
+  ],
+  "phase": "probe",
+  "planned_urls": 1,
+  "raw_message_count": 2,
+  "real_messages": 1,
+  "structural_urls": [],
+  "temporary_references": 1,
+  "tree": "PASSED"
+}

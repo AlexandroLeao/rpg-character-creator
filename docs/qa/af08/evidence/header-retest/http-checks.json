@@ -1,0 +1,295 @@
+{
+  "authenticated": false,
+  "baseline": "d1167db0551160bdb1d29d6bb5500025e04df0fc",
+  "checks": [
+    {
+      "body_bytes": 2246,
+      "body_sha256": "a8eec834755d309fe6869ae718e98565056aeabaae19bbc50595fb7fae9059b6",
+      "headers": {
+        "cache-control": [
+          "no-cache"
+        ],
+        "content-type": [
+          "text/html"
+        ],
+        "permissions-policy": [
+          "camera=(), microphone=(), geolocation=()"
+        ],
+        "referrer-policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ]
+      },
+      "id": "WEB_ROOT",
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/"
+    },
+    {
+      "body_bytes": 2246,
+      "body_sha256": "a8eec834755d309fe6869ae718e98565056aeabaae19bbc50595fb7fae9059b6",
+      "headers": {
+        "cache-control": [
+          "no-cache"
+        ],
+        "content-type": [
+          "text/html"
+        ],
+        "permissions-policy": [
+          "camera=(), microphone=(), geolocation=()"
+        ],
+        "referrer-policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ],
+        "x-robots-tag": [
+          "noindex, nofollow"
+        ]
+      },
+      "id": "WEB_RESET",
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/reset-password"
+    },
+    {
+      "body_bytes": 45070,
+      "body_sha256": "179a422be489d079f7991bc4741a6adf568bbf627e7a7108123400cec04ed84f",
+      "headers": {
+        "cache-control": [
+          "no-cache"
+        ],
+        "content-type": [
+          "image/png"
+        ],
+        "permissions-policy": [
+          "camera=(), microphone=(), geolocation=()"
+        ],
+        "referrer-policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ]
+      },
+      "id": "WEB_ICON",
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/favicon.png"
+    },
+    {
+      "body_bytes": 501957,
+      "body_sha256": "13dfb95da998cc051b06dd6812640ba1943476560b184e077df3f44ce8ff6b0c",
+      "headers": {
+        "cache-control": [
+          "no-cache"
+        ],
+        "content-type": [
+          "text/javascript"
+        ],
+        "permissions-policy": [
+          "camera=(), microphone=(), geolocation=()"
+        ],
+        "referrer-policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ]
+      },
+      "id": "WEB_ASSET_1",
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/assets/index-B00O-CH4.js"
+    },
+    {
+      "body_bytes": 65010,
+      "body_sha256": "a0d3063a3a79a7615b6653a1e9eebe84b26928d8897f5ae433d8cb702c69dde6",
+      "headers": {
+        "cache-control": [
+          "no-cache"
+        ],
+        "content-type": [
+          "text/css"
+        ],
+        "permissions-policy": [
+          "camera=(), microphone=(), geolocation=()"
+        ],
+        "referrer-policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ]
+      },
+      "id": "WEB_ASSET_2",
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/assets/index-BJaUu3Nj.css"
+    },
+    {
+      "body_bytes": 53,
+      "body_sha256": "8c314290fb565eb1126ae71d2ac34ead359b3de9ba56db860d72d640d8dc0bf8",
+      "headers": {
+        "content-type": [
+          "application/json; charset=utf-8"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ]
+      },
+      "id": "API_HEALTH",
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18710/api/health"
+    },
+    {
+      "body_bytes": 24,
+      "body_sha256": "3be5b8e53fdc8b0a2996590589456db33504977f3d1ce9bb75016c8a707e1a71",
+      "headers": {
+        "cache-control": [
+          "no-store"
+        ],
+        "content-type": [
+          "application/json; charset=utf-8"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ]
+      },
+      "id": "API_READ_ANON",
+      "method": "GET",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "body_bytes": 24,
+      "body_sha256": "3be5b8e53fdc8b0a2996590589456db33504977f3d1ce9bb75016c8a707e1a71",
+      "headers": {
+        "cache-control": [
+          "no-store"
+        ],
+        "content-type": [
+          "application/json; charset=utf-8"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ]
+      },
+      "id": "API_PUT_ANON",
+      "method": "PUT",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "body_bytes": 24,
+      "body_sha256": "3be5b8e53fdc8b0a2996590589456db33504977f3d1ce9bb75016c8a707e1a71",
+      "headers": {
+        "cache-control": [
+          "no-store"
+        ],
+        "content-type": [
+          "application/json; charset=utf-8"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ]
+      },
+      "id": "API_DELETE_ANON",
+      "method": "DELETE",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "body_bytes": 24,
+      "body_sha256": "3be5b8e53fdc8b0a2996590589456db33504977f3d1ce9bb75016c8a707e1a71",
+      "headers": {
+        "cache-control": [
+          "no-store"
+        ],
+        "content-type": [
+          "application/json; charset=utf-8"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ]
+      },
+      "id": "API_ACCOUNT_ANON",
+      "method": "DELETE",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/account/me"
+    },
+    {
+      "body_bytes": 27,
+      "body_sha256": "b2a6a930fde6ad7d90a27c8e1cf1bed7e412265a9468bb6e6508a984068e9b75",
+      "headers": {
+        "content-type": [
+          "application/json; charset=utf-8"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ]
+      },
+      "id": "API_NOT_FOUND",
+      "method": "GET",
+      "status": 404,
+      "url": "http://127.0.0.1:18710/api/af08-missing"
+    },
+    {
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "headers": {
+        "access-control-allow-origin": [
+          "http://127.0.0.1:18711"
+        ],
+        "cache-control": [
+          "no-store"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ]
+      },
+      "id": "API_CORS_ALLOW",
+      "method": "OPTIONS",
+      "status": 204,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "headers": {
+        "cache-control": [
+          "no-store"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ]
+      },
+      "id": "API_CORS_DENY",
+      "method": "OPTIONS",
+      "status": 204,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    }
+  ],
+  "count": 13,
+  "server": "Vite preview with existing Vercel headers emulated + candidate Express, not hosted Vercel",
+  "status": "PASSED"
+}

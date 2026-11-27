@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "app": "web",
+  "passed": 183,
+  "skipped": 0,
+  "skipped_files": [],
+  "authenticated_integration": false
+}

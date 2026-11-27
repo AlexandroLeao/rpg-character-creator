@@ -1,0 +1,7 @@
+{
+  "api_original_blob": "88ba4ee16dcf1e20ce67a1a3872f2a990910924f",
+  "api_candidate_blob": "8bcd3e282cad5e555290e1f24e11bc579304ce94",
+  "vercel_original_blob": "b7eb3fa157a99fe81ded9450adff320dc6cad39e",
+  "preview_adapter_sha256": "0d95d3ecb75ff6c32edeed31a5f42f973be9da42d3fa03eff87b4b85a5e29624",
+  "scope": "temporary checkout only; Vercel header emulation, no rewrites"
+}

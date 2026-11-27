@@ -1,0 +1,50 @@
+{
+  "lock_sha256": "bcb51c89d675e3ed0b990228183a361fc273c7131b8114ef1e52465a60c39173",
+  "counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 9,
+    "high": 0,
+    "critical": 0,
+    "total": 9
+  },
+  "findings": [
+    {
+      "package": "@eslint/config-array",
+      "severity": "moderate"
+    },
+    {
+      "package": "@typescript-eslint/eslint-plugin",
+      "severity": "moderate"
+    },
+    {
+      "package": "@typescript-eslint/parser",
+      "severity": "moderate"
+    },
+    {
+      "package": "@typescript-eslint/type-utils",
+      "severity": "moderate"
+    },
+    {
+      "package": "@typescript-eslint/typescript-estree",
+      "severity": "moderate"
+    },
+    {
+      "package": "@typescript-eslint/utils",
+      "severity": "moderate"
+    },
+    {
+      "package": "eslint",
+      "severity": "moderate"
+    },
+    {
+      "package": "minimatch",
+      "severity": "moderate"
+    },
+    {
+      "package": "typescript-eslint",
+      "severity": "moderate"
+    }
+  ],
+  "gate": "PASS_FOR_LOCAL_TESTING"
+}

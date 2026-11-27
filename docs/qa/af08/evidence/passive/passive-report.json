@@ -1,0 +1,174 @@
+{
+  "active_scan": false,
+  "alert_instances": 14,
+  "alerts": [
+    {
+      "alert_ref": "10020-1",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "Missing Anti-clickjacking Header",
+      "risk": "Medium",
+      "rule_id": "10020",
+      "url": "http://127.0.0.1:18711/reset-password"
+    },
+    {
+      "alert_ref": "10020-1",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "Missing Anti-clickjacking Header",
+      "risk": "Medium",
+      "rule_id": "10020",
+      "url": "http://127.0.0.1:18711/"
+    },
+    {
+      "alert_ref": "10038-1",
+      "confidence": "High",
+      "method": "GET",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "risk": "Medium",
+      "rule_id": "10038",
+      "url": "http://127.0.0.1:18711/reset-password"
+    },
+    {
+      "alert_ref": "10038-1",
+      "confidence": "High",
+      "method": "GET",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "risk": "Medium",
+      "rule_id": "10038",
+      "url": "http://127.0.0.1:18711/"
+    },
+    {
+      "alert_ref": "10109",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "Modern Web Application",
+      "risk": "Informational",
+      "rule_id": "10109",
+      "url": "http://127.0.0.1:18711/"
+    },
+    {
+      "alert_ref": "10109",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "Modern Web Application",
+      "risk": "Informational",
+      "rule_id": "10109",
+      "url": "http://127.0.0.1:18711/reset-password"
+    },
+    {
+      "alert_ref": "90003",
+      "confidence": "High",
+      "method": "GET",
+      "name": "Sub Resource Integrity Attribute Missing",
+      "risk": "Medium",
+      "rule_id": "90003",
+      "url": "http://127.0.0.1:18711/"
+    },
+    {
+      "alert_ref": "90003",
+      "confidence": "High",
+      "method": "GET",
+      "name": "Sub Resource Integrity Attribute Missing",
+      "risk": "Medium",
+      "rule_id": "90003",
+      "url": "http://127.0.0.1:18711/reset-password"
+    },
+    {
+      "alert_ref": "10021",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "X-Content-Type-Options Header Missing",
+      "risk": "Low",
+      "rule_id": "10021",
+      "url": "http://127.0.0.1:18711/"
+    },
+    {
+      "alert_ref": "10021",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "X-Content-Type-Options Header Missing",
+      "risk": "Low",
+      "rule_id": "10021",
+      "url": "http://127.0.0.1:18711/reset-password"
+    },
+    {
+      "alert_ref": "10021",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "X-Content-Type-Options Header Missing",
+      "risk": "Low",
+      "rule_id": "10021",
+      "url": "http://127.0.0.1:18711/assets/index-BJaUu3Nj.css"
+    },
+    {
+      "alert_ref": "10021",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "X-Content-Type-Options Header Missing",
+      "risk": "Low",
+      "rule_id": "10021",
+      "url": "http://127.0.0.1:18710/api/health"
+    },
+    {
+      "alert_ref": "10027",
+      "confidence": "Low",
+      "method": "GET",
+      "name": "Information Disclosure - Suspicious Comments",
+      "risk": "Informational",
+      "rule_id": "10027",
+      "url": "http://127.0.0.1:18711/assets/index-B00O-CH4.js"
+    },
+    {
+      "alert_ref": "10021",
+      "confidence": "Medium",
+      "method": "GET",
+      "name": "X-Content-Type-Options Header Missing",
+      "risk": "Low",
+      "rule_id": "10021",
+      "url": "http://127.0.0.1:18711/assets/index-B00O-CH4.js"
+    }
+  ],
+  "authenticated": false,
+  "baseline": "d1167db0551160bdb1d29d6bb5500025e04df0fc",
+  "by_risk": {
+    "High": 0,
+    "Informational": 3,
+    "Low": 5,
+    "Medium": 6
+  },
+  "coverage": "Built frontend and anonymous real Express HTTP responses; no database or Auth backend",
+  "dated_utc": "2026-11-27T12:54:04.798280+00:00",
+  "history_urls": [
+    "http://127.0.0.1:18710/api/account/me",
+    "http://127.0.0.1:18710/api/af08-missing",
+    "http://127.0.0.1:18710/api/characters/me",
+    "http://127.0.0.1:18710/api/health",
+    "http://127.0.0.1:18711/",
+    "http://127.0.0.1:18711/assets/index-B00O-CH4.js",
+    "http://127.0.0.1:18711/assets/index-BJaUu3Nj.css",
+    "http://127.0.0.1:18711/favicon.png",
+    "http://127.0.0.1:18711/reset-password"
+  ],
+  "http_checks": 13,
+  "image_message_exclusions": 1,
+  "message_counts": {
+    "18710": 12,
+    "18711": 6
+  },
+  "mode": "safe",
+  "network_namespace": "loopback-only",
+  "queue_remaining": 0,
+  "real_message_count": 12,
+  "scope_only": true,
+  "spider": false,
+  "status": "COLLECTED_FOR_TRIAGE",
+  "structural_urls": [
+    "http://127.0.0.1:18710/",
+    "http://127.0.0.1:18710/api",
+    "http://127.0.0.1:18710/api/account",
+    "http://127.0.0.1:18710/api/characters",
+    "http://127.0.0.1:18711/assets"
+  ],
+  "zap": "2.17.0"
+}

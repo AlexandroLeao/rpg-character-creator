@@ -1,0 +1,167 @@
+{
+  "lock_sha256": "d659b974f0763f5f4b3856cfb5f1fe299682d14d05cbb3c54fec5a86a6a87aca",
+  "findings": [
+    {
+      "package": "@eslint/config-array",
+      "severity": "moderate",
+      "via": [
+        {
+          "dependency": "minimatch"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@eslint/config-array",
+          "version": "0.23.5",
+          "dev": true
+        }
+      ]
+    },
+    {
+      "package": "@typescript-eslint/eslint-plugin",
+      "severity": "moderate",
+      "via": [
+        {
+          "dependency": "@typescript-eslint/type-utils"
+        },
+        {
+          "dependency": "@typescript-eslint/utils"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/eslint-plugin",
+          "version": "8.72.1",
+          "dev": true
+        }
+      ]
+    },
+    {
+      "package": "@typescript-eslint/parser",
+      "severity": "moderate",
+      "via": [
+        {
+          "dependency": "@typescript-eslint/typescript-estree"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/parser",
+          "version": "8.72.1",
+          "dev": true
+        }
+      ]
+    },
+    {
+      "package": "@typescript-eslint/type-utils",
+      "severity": "moderate",
+      "via": [
+        {
+          "dependency": "@typescript-eslint/typescript-estree"
+        },
+        {
+          "dependency": "@typescript-eslint/utils"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/type-utils",
+          "version": "8.72.1",
+          "dev": true
+        }
+      ]
+    },
+    {
+      "package": "@typescript-eslint/typescript-estree",
+      "severity": "moderate",
+      "via": [
+        {
+          "dependency": "minimatch"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree",
+          "version": "8.72.1",
+          "dev": true
+        }
+      ]
+    },
+    {
+      "package": "@typescript-eslint/utils",
+      "severity": "moderate",
+      "via": [
+        {
+          "dependency": "@typescript-eslint/typescript-estree"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/utils",
+          "version": "8.72.1",
+          "dev": true
+        }
+      ]
+    },
+    {
+      "package": "eslint",
+      "severity": "moderate",
+      "via": [
+        {
+          "dependency": "minimatch"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/eslint",
+          "version": "10.13.0",
+          "dev": true
+        }
+      ]
+    },
+    {
+      "package": "minimatch",
+      "severity": "moderate",
+      "via": [
+        {
+          "source": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "range": ">=7.0.0 <11.0.1",
+          "severity": "moderate"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/minimatch",
+          "version": "10.2.6",
+          "dev": true
+        }
+      ]
+    },
+    {
+      "package": "typescript-eslint",
+      "severity": "moderate",
+      "via": [
+        {
+          "dependency": "@typescript-eslint/eslint-plugin"
+        },
+        {
+          "dependency": "@typescript-eslint/parser"
+        },
+        {
+          "dependency": "@typescript-eslint/typescript-estree"
+        },
+        {
+          "dependency": "@typescript-eslint/utils"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/typescript-eslint",
+          "version": "8.72.1",
+          "dev": true
+        }
+      ]
+    }
+  ]
+}

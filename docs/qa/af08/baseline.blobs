@@ -1,0 +1,14 @@
+99bae300bbc2c1f02ba058457b8cbea3eaea4e7f api/openapi.json
+386d6e350dc47e3ec7e93a4732b74584abe1a4dc api/package-lock.json
+214cf47576662e6e8fd629c335ea83278575e975 api/package.json
+88ba4ee16dcf1e20ce67a1a3872f2a990910924f api/src/app.ts
+5866a97f5349195ac2b3feaafb685d92fa017972 api/src/lib/supabase.ts
+eda31d28f50215045bc4a2778578080ebabd7fbe api/src/middleware/requireAuth.ts
+a42ca2082a6f80173dfbaecad188b25c2e3f75e2 api/src/routes/account.ts
+fba48ccf7db4b90b9dba1d8477e72dbbb6fab637 api/src/routes/characters.ts
+e81b50394e2a0393d5b93c2eb7684b862d2a7163 web/index.html
+d30afe24c0c30360223319c85c9e082073a2a2b8 web/package-lock.json
+abd454d432e2abf9d34fca50340368fa020f56f3 web/package.json
+97902fb9f418b419a8ac2e2127f49d75fc98afff web/src/lib/supabase.ts
+b7eb3fa157a99fe81ded9450adff320dc6cad39e web/vercel.json
+7a3dc42bf36b9115043c8acabf4fd9f3acfda946 web/vite.config.ts

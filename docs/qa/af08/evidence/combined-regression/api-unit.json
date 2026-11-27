@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "app": "api",
+  "passed": 133,
+  "skipped": 2,
+  "skipped_files": [
+    "src/integration/characters.local.test.ts"
+  ],
+  "authenticated_integration": false
+}

@@ -1,0 +1,144 @@
+{
+  "candidate_packages": 268,
+  "changes": [
+    {
+      "install_script": false,
+      "license": "Apache-2.0",
+      "new": "0.23.6",
+      "old": "0.23.5",
+      "path": "node_modules/@eslint/config-array"
+    },
+    {
+      "install_script": false,
+      "license": "BlueOak-1.0.0",
+      "new": "1.1.0",
+      "old": null,
+      "path": "node_modules/@isaacs/nonrecursive-glob-match"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/eslint-plugin"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "7.0.17",
+      "old": "7.0.14",
+      "path": "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/parser"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/project-service"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/scope-manager"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/tsconfig-utils"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/type-utils"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/types"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/typescript-estree"
+    },
+    {
+      "install_script": false,
+      "license": "ISC",
+      "new": "7.8.6",
+      "old": "7.8.5",
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/semver"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/utils"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/@typescript-eslint/visitor-keys"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "5.1.0",
+      "old": "5.0.12",
+      "path": "node_modules/brace-expansion"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "10.15.0",
+      "old": "10.13.0",
+      "path": "node_modules/eslint"
+    },
+    {
+      "install_script": false,
+      "license": "BlueOak-1.0.0",
+      "new": "11.0.9",
+      "old": "10.2.6",
+      "path": "node_modules/minimatch"
+    },
+    {
+      "install_script": false,
+      "license": "MIT",
+      "new": "8.74.0",
+      "old": "8.72.1",
+      "path": "node_modules/typescript-eslint"
+    }
+  ],
+  "direct_pins": {
+    "eslint": "10.15.0",
+    "typescript-eslint": "8.74.0"
+  },
+  "minimatch": [
+    {
+      "dev": true,
+      "path": "node_modules/minimatch",
+      "version": "11.0.9"
+    }
+  ],
+  "original_packages": 267,
+  "production_graph_unchanged": true
+}

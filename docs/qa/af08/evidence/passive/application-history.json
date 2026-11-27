@@ -1,0 +1,154 @@
+{
+  "expected_http": 13,
+  "expected_real": [
+    {
+      "count": 1,
+      "method": "DELETE",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/account/me"
+    },
+    {
+      "count": 1,
+      "method": "DELETE",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 404,
+      "url": "http://127.0.0.1:18710/api/af08-missing"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18710/api/health"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/assets/index-B00O-CH4.js"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/assets/index-BJaUu3Nj.css"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/reset-password"
+    },
+    {
+      "count": 2,
+      "method": "OPTIONS",
+      "status": 204,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "count": 1,
+      "method": "PUT",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    }
+  ],
+  "image_exclusions": 1,
+  "message_matrix": "PASSED",
+  "observed_real": [
+    {
+      "count": 1,
+      "method": "DELETE",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/account/me"
+    },
+    {
+      "count": 1,
+      "method": "DELETE",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 404,
+      "url": "http://127.0.0.1:18710/api/af08-missing"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18710/api/health"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/assets/index-B00O-CH4.js"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/assets/index-BJaUu3Nj.css"
+    },
+    {
+      "count": 1,
+      "method": "GET",
+      "status": 200,
+      "url": "http://127.0.0.1:18711/reset-password"
+    },
+    {
+      "count": 2,
+      "method": "OPTIONS",
+      "status": 204,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    },
+    {
+      "count": 1,
+      "method": "PUT",
+      "status": 401,
+      "url": "http://127.0.0.1:18710/api/characters/me"
+    }
+  ],
+  "phase": "application",
+  "planned_urls": 9,
+  "raw_message_count": 18,
+  "real_messages": 12,
+  "structural_urls": [
+    "http://127.0.0.1:18710/",
+    "http://127.0.0.1:18710/api",
+    "http://127.0.0.1:18710/api/account",
+    "http://127.0.0.1:18710/api/characters",
+    "http://127.0.0.1:18711/assets"
+  ],
+  "temporary_references": 6,
+  "tree": "PASSED"
+}

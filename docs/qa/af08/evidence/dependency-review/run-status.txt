@@ -1,0 +1,3 @@
+exit_code=0
+stage=complete
+installation_executed=0
