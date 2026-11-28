@@ -24,6 +24,7 @@ const mocks = vi.hoisted(() => ({
   signInWithEmail: vi.fn(),
   sendPasswordReset: vi.fn(),
   verifyPasswordRecoveryCode: vi.fn(),
+  verifyPasswordRecoveryToken: vi.fn(),
   isRecoveryRateLimited: vi.fn(),
   updatePassword: vi.fn(),
   signOut: vi.fn(),
@@ -42,6 +43,7 @@ vi.mock('./lib/auth', () => ({
   signInWithEmail: mocks.signInWithEmail,
   sendPasswordReset: mocks.sendPasswordReset,
   verifyPasswordRecoveryCode: mocks.verifyPasswordRecoveryCode,
+  verifyPasswordRecoveryToken: mocks.verifyPasswordRecoveryToken,
   isRecoveryRateLimited: mocks.isRecoveryRateLimited,
   updatePassword: mocks.updatePassword,
   signOut: mocks.signOut,
@@ -379,17 +381,8 @@ describe('Authentication interface', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Esqueceu a Senha?' }))
 
     expect(screen.getByRole('button', { name: 'Voltar' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Conferir Código' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Conferir Código' })).toBeNull()
     expect(document.querySelector('.auth-window--recovery')).toBeTruthy()
-
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir Código' }))
-    expect(screen.getByRole('button', { name: 'Início' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Novo Código' })).toBeTruthy()
-    expect(screen.getByText('Digite o código recebido por e-mail.')).toBeTruthy()
-
-    fireEvent.click(screen.getByRole('button', { name: 'Novo Código' }))
-    expect(screen.getByRole('button', { name: 'Voltar' })).toBeTruthy()
-
     fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
     expect(screen.getByRole('heading', { name: 'Entrar' })).toBeTruthy()
     expect(document.querySelector('.auth-window--recovery')).toBeNull()
@@ -431,7 +424,7 @@ describe('Authentication interface', () => {
 
     expect(
       await screen.findByText(
-        /If registered, check your email/i,
+        /If registered, check your email and open the recovery link/i,
       ),
     ).toBeTruthy()
 
@@ -444,9 +437,11 @@ describe('Authentication interface', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'Verify Recovery Code',
+        name: 'Check Your Email',
       }),
     ).toBeTruthy()
+    expect(screen.queryByLabelText('Recovery Code')).toBeNull()
+    expect(screen.queryByLabelText('New Password')).toBeNull()
   })
 
   it('shows a meaningful rate-limit error without revealing account existence', async () => {
@@ -469,89 +464,40 @@ describe('Authentication interface', () => {
     expect(screen.getByRole('heading', { name: 'Recover Password' })).toBeTruthy()
   })
 
-  it('requires a valid email and one-time code before enabling a password reset', async () => {
+  it('opens the password form only after a single-use recovery link is verified', async () => {
     const verifiedSession = {
       access_token: 'verified-access-token',
       user: { id: 'account-a', email: 'adventurer@example.com' },
     }
-    mocks.sendPasswordReset.mockResolvedValue({ error: null })
-    mocks.verifyPasswordRecoveryCode.mockResolvedValue({
+    mocks.verifyPasswordRecoveryToken.mockResolvedValue({
       data: { session: verifiedSession, user: verifiedSession.user },
       error: null,
     })
-
+    window.history.replaceState(null, '', '/reset-password?type=recovery&token_hash=proof')
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'PRESS START' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Forgot Password?' }))
-    fireEvent.change(screen.getByLabelText('Email'), {
-      target: { value: 'adventurer@example.com' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Send Recovery Email' }))
-    expect(await screen.findByLabelText('Recovery Code')).toBeTruthy()
-
-    fireEvent.change(screen.getByLabelText('Recovery Code'), {
-      target: { value: '123456' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Verify Code' }))
-
-    expect(await screen.findByRole('heading', { name: 'Reset Password' })).toBeTruthy()
-    expect(mocks.verifyPasswordRecoveryCode).toHaveBeenCalledWith(
-      'adventurer@example.com',
-      '123456',
-    )
+    expect(await screen.findByLabelText('New Password')).toBeTruthy()
+    expect(mocks.verifyPasswordRecoveryToken).toHaveBeenCalledExactlyOnceWith('proof')
+    expect(window.location.search).toBe('')
     expect(screen.getByText('adventurer@example.com')).toBeTruthy()
-    expect(screen.getByLabelText('New Password')).toBeTruthy()
+    expect(screen.queryByLabelText('Recovery Code')).toBeNull()
     expect(mocks.updatePassword).not.toHaveBeenCalled()
   })
 
-  it('rejects a recovery code that resolves to another account', async () => {
-    const otherSession = {
-      access_token: 'other-access-token',
-      user: { id: 'account-b', email: 'other@example.com' },
-    }
-    mocks.sendPasswordReset.mockResolvedValue({ error: null })
-    mocks.verifyPasswordRecoveryCode.mockResolvedValue({
-      data: { session: otherSession, user: otherSession.user },
-      error: null,
-    })
-    mocks.signOut.mockResolvedValue({ error: null })
-
+  it('rejects an invalid or expired recovery token', async () => {
+    mocks.verifyPasswordRecoveryToken.mockResolvedValue({ data: { session: null }, error: new Error('expired') })
+    window.history.replaceState(null, '', '/reset-password?type=recovery&token_hash=expired')
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'PRESS START' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Forgot Password?' }))
-    fireEvent.change(screen.getByLabelText('Email'), {
-      target: { value: 'adventurer@example.com' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Send Recovery Email' }))
-    expect(await screen.findByLabelText('Recovery Code')).toBeTruthy()
-
-    fireEvent.change(screen.getByLabelText('Recovery Code'), {
-      target: { value: '123456' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Verify Code' }))
-
-    expect(await screen.findByRole('alert')).toHaveProperty(
-      'textContent',
-      expect.stringContaining('invalid or expired'),
-    )
-    expect(mocks.signOut).toHaveBeenCalledWith('local')
+    expect(await screen.findByRole('alert')).toHaveProperty('textContent', expect.stringContaining('Your recovery link could not be verified.'))
+    expect(screen.queryByLabelText('New Password')).toBeNull()
     expect(mocks.updatePassword).not.toHaveBeenCalled()
   })
 
-  /*
-   * INVALID RECOVERY SESSION
-   */
-
-  it('opens the code form for a recovery email without a magic link', async () => {
+  it('rejects a direct recovery route without a verified link', async () => {
     window.history.replaceState(null, '', '/reset-password')
-
     render(<App />)
-
-    expect(
-      await screen.findByRole('heading', { name: 'Verify Recovery Code' }),
-    ).toBeTruthy()
-    expect(screen.getByLabelText('Recovery Code')).toBeTruthy()
-    expect(screen.getByLabelText('Email')).toBeTruthy()
+    expect(await screen.findByRole('alert')).toHaveProperty('textContent', expect.stringContaining('Your recovery link could not be verified.'))
+    expect(screen.queryByLabelText('Recovery Code')).toBeNull()
+    expect(screen.queryByLabelText('New Password')).toBeNull()
     expect(mocks.updatePassword).not.toHaveBeenCalled()
   })
 
@@ -568,7 +514,8 @@ describe('Authentication interface', () => {
       'textContent',
       expect.stringContaining('Your recovery link could not be verified.'),
     )
-    expect(screen.getByRole('button', { name: 'I Have a Recovery Code' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Request a New Link' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'I Have a Recovery Code' })).toBeNull()
     expect(mocks.updatePassword).not.toHaveBeenCalled()
   })
 

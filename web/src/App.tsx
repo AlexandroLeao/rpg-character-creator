@@ -10,7 +10,6 @@ import {
   signOut,
   signUpWithEmail,
   updatePassword,
-  verifyPasswordRecoveryCode,
   verifyPasswordRecoveryToken,
 } from './lib/auth'
 
@@ -53,20 +52,9 @@ function getInitialLanguage(): Language {
   }
 }
 
-// An OTP email opens the recovery route without a credential in its URL.
-// Older emailed PKCE/token-hash links must still complete Auth verification.
+// Only a verified recovery link can enable the password reset screen.
 function getInitialAuthMode(): AuthMode {
-  if (window.location.pathname !== '/reset-password') {
-    return 'signIn'
-  }
-
-  const params = new URLSearchParams(window.location.search)
-  const hasLegacyRecoveryLink =
-    params.has('code') ||
-    (params.get('type') === 'recovery' && params.has('token_hash')) ||
-    window.location.hash.includes('access_token=')
-
-  return hasLegacyRecoveryLink ? 'resetPassword' : 'verifyRecoveryCode'
+  return window.location.pathname === '/reset-password' ? 'resetPassword' : 'signIn'
 }
 
 function App() {
@@ -121,7 +109,6 @@ function App() {
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [termsAccepted, setTermsAccepted] = useState(false)
-  const [recoveryCode, setRecoveryCode] = useState('')
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaResetSignal, setCaptchaResetSignal] = useState(0)
 
@@ -160,7 +147,7 @@ function App() {
     session !== null &&
     mode !== 'resetPassword' &&
     mode !== 'forgotPassword' &&
-    mode !== 'verifyRecoveryCode'
+    mode !== 'recoveryEmailSent'
 
   const canResetPassword =
     recoverySession !== null &&
@@ -309,7 +296,6 @@ function App() {
     setPassword('')
     setConfirmPassword('')
     setTermsAccepted(false)
-    setRecoveryCode('')
     setFeedback(null)
   }
 
@@ -386,8 +372,8 @@ function App() {
         const { error } = await sendPasswordReset(email, captchaToken ?? undefined)
 
         if (!error) {
-          // Support both custom OTP emails and legacy recovery links.
-          setMode('verifyRecoveryCode')
+          // The email contains a verified recovery link, not a manually entered code.
+          setMode('recoveryEmailSent')
         }
 
         setFeedback(
@@ -404,55 +390,6 @@ function App() {
               },
         )
 
-        return
-      }
-
-      /*
-       * VERIFY EMAIL + ONE-TIME RECOVERY CODE
-       */
-
-      if (mode === 'verifyRecoveryCode') {
-        const { data, error } = await verifyPasswordRecoveryCode(
-          email,
-          recoveryCode,
-        )
-
-        const verifiedSession = data?.session
-        const expectedEmail = email.trim().toLowerCase()
-        const identityMatches =
-          verifiedSession &&
-          data.user?.id === verifiedSession.user.id &&
-          data.user?.email?.toLowerCase() === expectedEmail &&
-          verifiedSession.user.email?.toLowerCase() === expectedEmail
-
-        if (error || !verifiedSession || !identityMatches) {
-          if (!error && verifiedSession) {
-            // Never authorize a mismatched account, even if Auth
-            // unexpectedly issued a session during verification.
-            try {
-              await signOut('local')
-            } catch {
-              // Refuse recovery even if revocation temporarily fails.
-            }
-            setSession(null)
-            setRecoverySession(null)
-          }
-
-          setFeedback({
-            kind: 'error',
-            text: error && isRecoveryRateLimited(error)
-              ? copy.recoveryRateLimited
-              : copy.recoveryCodeInvalid,
-          })
-          return
-        }
-
-        // Keep this verified grant bound to the exact Auth session.
-        setSession(verifiedSession)
-        setRecoverySession(verifiedSession)
-        setMode('resetPassword')
-        setFeedback(null)
-        window.history.replaceState(null, '', '/reset-password')
         return
       }
 
@@ -566,8 +503,7 @@ function App() {
     } finally {
       setPassword('')
       setConfirmPassword('')
-      setRecoveryCode('')
-      setCaptchaToken(null)
+        setCaptchaToken(null)
       if (TURNSTILE_SITE_KEY && needsCaptcha) {
         setCaptchaResetSignal((signal) => signal + 1)
       }
@@ -650,7 +586,7 @@ function App() {
     isDashboard ? 'auth-window--dashboard' : '',
     mode === 'signUp' ? 'auth-window--signup' : '',
     releaseReviewRequested() && !isDashboard && (mode === 'signIn' || mode === 'signUp') ? 'auth-window--release-auth' : '',
-    mode === 'forgotPassword' || mode === 'verifyRecoveryCode'
+    mode === 'forgotPassword' || mode === 'recoveryEmailSent'
       ? 'auth-window--recovery'
       : '',
   ]
@@ -746,11 +682,14 @@ function App() {
                 {copy.requestNewLink}
               </button>
 
-              <button
-                type="button"
-                onClick={() => changeMode('verifyRecoveryCode')}
-              >
-                {copy.haveRecoveryCode}
+            </div>
+          ) : mode === 'recoveryEmailSent' ? (
+            <div className="auth-success">
+              <button type="button" onClick={() => changeMode('signIn')}>
+                {copy.backToSignIn}
+              </button>
+              <button type="button" onClick={requestNewRecoveryLink}>
+                {copy.requestNewLink}
               </button>
             </div>
           ) : isDashboard && session ? (
@@ -822,35 +761,9 @@ function App() {
                   </>
                 )}
 
-                {/* ONE-TIME RECOVERY CODE */}
-
-                {mode === 'verifyRecoveryCode' && (
-                  <>
-                    <label htmlFor="recoveryCode">
-                      {copy.recoveryCode}
-                    </label>
-                    <input
-                      id="recoveryCode"
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      required
-                      value={recoveryCode}
-                      onChange={(event) =>
-                        setRecoveryCode(event.target.value)
-                      }
-                      aria-describedby="recoveryCodeHelp"
-                    />
-                    <p id="recoveryCodeHelp">
-                      {copy.recoveryCodeHelp}
-                    </p>
-                  </>
-                )}
-
                 {/* PASSWORD */}
 
-                {mode !== 'forgotPassword' &&
-                  mode !== 'verifyRecoveryCode' && (
+                {mode !== 'forgotPassword' && (
                   <>
                     <label htmlFor="password">
                       {mode === 'resetPassword'
@@ -984,28 +897,10 @@ function App() {
                     >
                       {mode === 'forgotPassword'
                         ? copy.backFromRecovery
-                        : mode === 'verifyRecoveryCode'
-                          ? copy.backFromCode
-                          : copy.backToSignIn}
+                        : copy.backToSignIn}
                     </button>
                   )}
 
-                  {(mode === 'forgotPassword' ||
-                    mode === 'verifyRecoveryCode') && (
-                    <button
-                      type="button"
-                      disabled={working}
-                      onClick={() =>
-                        mode === 'forgotPassword'
-                          ? changeMode('verifyRecoveryCode')
-                          : changeMode('forgotPassword')
-                      }
-                    >
-                      {mode === 'forgotPassword'
-                        ? copy.checkRecoveryCode
-                        : copy.requestNewCode}
-                    </button>
-                  )}
                 </nav>
               )}
             </>

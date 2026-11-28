@@ -2,7 +2,7 @@ export type AuthMode =
   | 'signIn'
   | 'signUp'
   | 'forgotPassword'
-  | 'verifyRecoveryCode'
+  | 'recoveryEmailSent'
   | 'resetPassword'
 
 export type Language = 'en' | 'pt'
@@ -13,7 +13,7 @@ export const authTranslations = {
       signIn: 'Sign In',
       signUp: 'Create Account',
       forgotPassword: 'Recover Password',
-      verifyRecoveryCode: 'Verify Recovery Code',
+      recoveryEmailSent: 'Check Your Email',
       resetPassword: 'Reset Password',
     },
 
@@ -21,7 +21,7 @@ export const authTranslations = {
       signIn: 'Sign In',
       signUp: 'Create Account',
       forgotPassword: 'Send Recovery Email',
-      verifyRecoveryCode: 'Verify Code',
+      recoveryEmailSent: 'Check Your Email',
       resetPassword: 'Update Password',
     },
 
@@ -69,7 +69,7 @@ export const authTranslations = {
       'Code invalid or expired. Request a new one.',
 
     recoveryRequestSuccess:
-      'If registered, check your email.',
+      'If registered, check your email and open the recovery link to choose a new password.',
 
     invalidRecoverySession:
       'Your recovery session is invalid or expired. Please request a new link.',
@@ -107,7 +107,7 @@ export const authTranslations = {
       signIn: 'Entrar',
       signUp: 'Criar Conta',
       forgotPassword: 'Recuperar Senha',
-      verifyRecoveryCode: 'Validar Código',
+      recoveryEmailSent: 'Confira Seu E-mail',
       resetPassword: 'Nova Senha',
     },
 
@@ -115,7 +115,7 @@ export const authTranslations = {
       signIn: 'Entrar',
       signUp: 'Criar Conta',
       forgotPassword: 'Enviar Email',
-      verifyRecoveryCode: 'Validar Código',
+      recoveryEmailSent: 'Confira Seu E-mail',
       resetPassword: 'Atualizar Senha',
     },
 
@@ -163,7 +163,7 @@ export const authTranslations = {
       'Código inválido ou expirado. Peça outro.',
 
     recoveryRequestSuccess:
-      'Se houver conta, confira seu e-mail.',
+      'Se houver conta, confira seu e-mail e abra o link de recuperação para escolher uma nova senha.',
 
     invalidRecoverySession:
       'Sua sessão de recuperação é inválida ou expirou. Solicite um novo link.',
