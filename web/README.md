@@ -5,7 +5,8 @@ The `web/` directory contains the React/TypeScript/Vite single-page application 
 ## Implemented Experience
 
 - Retro START screen, responsive artwork, reduced-motion-aware transitions and PT/EN UI.
-- Email/password signup, confirmation, login, recovery and per-tab session restoration.
+- Email/password signup, confirmation, login, link-based recovery and per-tab session restoration.
+- Google sign-in in the reviewed public profile, with versioned terms acknowledgement and server-mediated session admission.
 - Cloudflare Turnstile for configured authentication flows.
 - Six-stage creator with eight classes, explicit Final Review and saved draft handling.
 - One saved character per account; edit, delete and browser-export actions.
@@ -23,8 +24,9 @@ From `web/`:
 ```bash
 npm ci
 cp .env.example .env.local
-npm run dev
 ```
+
+After configuring the ignored environment file below, run `npm run dev`.
 
 Set only **public browser configuration** in `.env.local`:
 
@@ -35,6 +37,8 @@ VITE_TURNSTILE_SITE_KEY=YOUR_PUBLIC_TURNSTILE_SITE_KEY
 ```
 
 The Turnstile site key must match an allowed hostname when CAPTCHA enforcement is enabled. Never place `SUPABASE_SECRET_KEY`, Supabase service-role keys, database passwords or SMTP credentials in `VITE_*` variables: Vite makes them visible to browser users.
+
+The default local profile does not enable the public Google broker. See the [OAuth profile reference](../docs/oauth-broker.md) before configuring a separate reviewed environment.
 
 Start the API separately using the [API guide](../api/README.md). Vite forwards development `/api` requests to `127.0.0.1:3000`; this proxy is **not** part of a production build.
 
@@ -56,7 +60,7 @@ Open the forwarded port in the Codespaces Ports panel. Configure its exact origi
 | `npm run build` | Type-check and build |
 | `npm run preview` | Serve the built frontend locally; does not start the API |
 
-Frontend code and tests live under `src/`; static artwork, fonts and favicon live under `public/`. Session behavior is documented in [Session and Password Recovery](../docs/auth-session-recovery.md). The current UI does not keep a server-side legal-consent history merely because the signup checkbox is required.
+Frontend code and tests live under `src/`; static artwork, fonts and favicon live under `public/`. Session behavior is documented in [Session and Password Recovery](../docs/auth-session-recovery.md). The ordinary signup checkbox alone does not establish server-side legal-consent history. The AF-10 Google flow has separately recorded versioned acceptance and session admission; see the [OAuth broker reference](../docs/oauth-broker.md).
 
 ## Deployment and Verification
 

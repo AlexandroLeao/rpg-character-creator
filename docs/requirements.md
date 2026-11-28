@@ -1,5 +1,7 @@
 # Adventure Files — System Requirements
 
+> Current approved extension (2026-11-28): Google sign-in via Supabase and the server-side OAuth broker, versioned terms acknowledgement, protected session admission, link-based recovery, and fresh password verification before account deletion (including Google-only accounts). See [AF-10 release](af10-oauth-release.md) and [broker reference](oauth-broker.md). The original requirements and dated MVP acceptance below are preserved; no additional feature scope is implied.
+
 **Document purpose:** Preserve the owner-approved functional and non-functional specification for Adventure Files. Requirements phrased as `must` are normative rules, **not** proof that an independent test ran today. See the [documentation index](README.md).
 
 - **Project:** Adventure Files
@@ -621,7 +623,7 @@ The intended delivery sequence is:
 
 The delivery objective is a personal, free-to-access **portfolio demonstration**, not a paid product or an uptime-guaranteed service. Vercel Hobby, Render Free, and Supabase Free may be reused in one deliberately documented demo environment; a second paid production environment is not an MVP requirement. Existing limits and provider terms remain applicable.
 
-**Scope freeze:** Do not reintroduce PDF, Google OAuth, playable RPG features, additional character slots, new artworks, or monetization into this release. Previously completed product/security tests should be referenced rather than needlessly repeated.
+**Historical MVP scope freeze (November 5, 2026):** PDF, Google OAuth, playable RPG features, additional character slots, new artworks and monetization were excluded from that release. Google OAuth was subsequently approved and published in AF-10; other exclusions remain. Previously completed product/security tests should be referenced rather than needlessly repeated.
 
 ## 10. Deferred or Excluded Features
 
@@ -644,7 +646,7 @@ The initial release excludes:
 - A light/dark theme switch.
 - A custom administration dashboard.
 
-Google OAuth and additional account enhancements may be reconsidered after the initial email/password experience is stable.
+Google OAuth was subsequently approved and delivered in AF-10. Other account enhancements remain subject to explicit scope approval.
 
 These features must not be introduced into the initial scope without an explicit product decision.
 

@@ -1,50 +1,40 @@
-# Adventure Files — Documentation Index
+# Adventure Files documentation
 
-**Repository:** `AlexandroLeao/rpg-character-creator`  
-**System:** Adventure Files character creator (React, Express, Supabase)  
-**Scope:** The implementation, approved requirements and historical engineering evidence **for this repository only**.
+Start with the [project README](../README.md). This index separates active instructions, technical references, and dated delivery evidence.
 
-The [root README](../README.md) is the project entry point. The documents here provide deeper information without turning the README into an event log or mixing it with independent project plans.
+## Getting started and operating the project
 
-## Document Map
+| Guide | Purpose |
+| --- | --- |
+| [Frontend](../web/README.md) | Local setup, commands and browser configuration |
+| [API](../api/README.md) | Server setup, REST operations and container smoke |
+| [Database](../supabase/README.md) | Local migrations, RLS and pgTAP |
+| [Full-stack browser tests](../e2e/README.md) | Disposable local Playwright suite |
+| [Authentication and recovery](auth-session-recovery.md) | Current session, recovery and OAuth boundaries |
 
-| Topic | Document | Purpose |
-| --- | --- | --- |
-| Product | [Project Overview](project-overview.md) | Purpose, capabilities, scope and non-goals |
-| Functional specification | [System Requirements](requirements.md) | Approved functional/non-functional requirements and acceptance behavior |
-| UI and UX | [Product Experience](product-experience.md) | Detailed visual specification and interaction constraints |
-| Customization | [Catalog](customization-catalog.md) | Approved character classes, fields, slugs and choices |
-| Architecture | [System Architecture](architecture.md) | Application boundaries, data flow, authentication and deployment |
-| Database | [Data Model](uml/data-model.md) | Entities, constraints, migration and RLS model |
-| AF-10 release | [Google OAuth release record](af10-oauth-release.md) | Published runtime, acceptance evidence, security boundaries, rollback and residual risks |
-| Auth | [Session and Password Recovery](auth-session-recovery.md) | Per-tab sessions, OTP recovery and deployment guardrails |
-| Operations history | [Release and Accepted Risk Record](free-portfolio-release.md) | Dated MVP acceptance and free-tier risks |
-| Engineering history | [Post-MVP Engineering](post-mvp-engineering.md) | R1–R5 implementation evidence, R2 pending live verification and deferred R6 |
+## Product and technical reference
 
-## Component Guides and Contracts
+| Document | Purpose |
+| --- | --- |
+| [Project overview](project-overview.md) | Product scope and journey |
+| [Requirements](requirements.md) | Approved product contracts |
+| [Product experience](product-experience.md) | Visual and interaction specification |
+| [Customization catalog](customization-catalog.md) | Approved character selections and identifiers |
+| [Architecture](architecture.md) | Application boundaries, deployment and data flow |
+| [Data model](uml/data-model.md) | Character schema and AF-10 extension |
+| [OpenAPI 3.1](../api/openapi.json) | Standard Express REST contract |
+| [OAuth broker reference](oauth-broker.md) | Published browser-mediated authentication interface |
+| [Use cases](uml/use-cases.puml) · [Auth flow](uml/auth-flow.puml) · [Save sequence](uml/save-character-sequence.puml) | PlantUML source diagrams |
 
-- [Frontend setup](../web/README.md)
-- [Express API setup and behavior](../api/README.md)
-- [OpenAPI 3.1 specification](../api/openapi.json)
-- [Supabase migration/RLS tests](../supabase/README.md)
-- [Isolated full-stack Playwright](../e2e/README.md)
+## Delivery and evidence
 
-## UML Sources
+| Document | Purpose |
+| --- | --- |
+| [Quality engineering](quality-engineering.md) | AF-01–AF-10 delivery index, laboratory commits and follow-ups |
+| [AF-10 release](af10-oauth-release.md) | Published Google sign-in, evidence, security and rollback |
+| [Post-MVP engineering](post-mvp-engineering.md) | Historical R1–R5 baseline and deferred R6 |
+| [Release and risk record](free-portfolio-release.md) | Historical MVP acceptance and free-tier risks |
 
-- [Use cases](uml/use-cases.puml)
-- [Authentication flow](uml/auth-flow.puml)
-- [Save-character sequence](uml/save-character-sequence.puml)
-- [Data-model description](uml/data-model.md)
+## Maintenance
 
-PlantUML sources are maintained alongside the implementation. They represent the documented scope and should be checked when behavior changes.
-
-## Documentation Maintenance Rules
-
-1. **One project:** document Adventure Files code, API, schema, UI and deployments. A different repository's PRs, backlog, résumé work or learning plan are out of scope.
-2. **Source of truth:** implementation code and versioned migrations define runtime behavior; `api/openapi.json` defines the published API description; requirements and catalogs record approved product contracts.
-3. **Dated evidence:** distinguish successful local/CI checks, owner-reported hosted QA and unverified live-state claims. Historical test totals are not continuously current.
-4. **Security:** never include keys, passwords, JWTs, OTPs, private account details or production SQL exports. Hosted database changes require explicit approval; documentation edits do not authorize them.
-5. **Maintenance:** use clear headings, language-labelled code fences, relative repository links and accurate executable commands. Preserve historically accepted decisions rather than silently changing product scope.
-6. **Validation:** check links, paths, endpoint names and environment-variable boundaries after editing. Document skipped tests accurately; text-only changes do not require application test execution.
-
-The existing detailed specifications remain deliberately separate to preserve approved requirements and design history.
+Use English for technical prose and retain bilingual product content where intentional. Prefer one authoritative document per topic, concise relative links, language-labelled code blocks and reproducible commands. Runtime code and versioned SQL define implementation; approved requirements define product intent. Date evidence, distinguish skipped tests and owner-reported checks, and never commit credentials, personal account data or database exports. Verify links and relevant contracts after changes; preserve historical acceptance and manifests. Historical runbooks are not current deployment instructions.

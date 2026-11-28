@@ -4,9 +4,9 @@
 
 **Adventure Files** is a bilingual, retro pixel-art web application for creating, managing and exporting fictional RPG characters. It is an independent character-creation experience, **not** a playable RPG.
 
-The accepted product scope combines an expressive desktop/mobile interface with real email/password authentication, a server-validated character model and one persistent character per account.
+The accepted product scope combines an expressive desktop/mobile interface with email/password and Google authentication, a server-validated character model and one persistent character per account.
 
-**MVP acceptance:** Owner-reported and recorded on November 5, 2026 ([Issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24)). The subsequent R1–R5 engineering work was completed by November 12, 2026. See the [dated evidence](post-mvp-engineering.md) for the verification boundary.
+**MVP acceptance:** Owner-reported and recorded on November 5, 2026 ([Issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24)). The subsequent R1–R5 engineering work was completed by November 12, 2026. Google sign-in was published and accepted on November 28, 2026; see the [release record](af10-oauth-release.md) and [quality engineering index](quality-engineering.md).
 
 ## Product Objectives
 
@@ -23,7 +23,7 @@ The detailed approved appearance, animation timings, screen sequences and intera
 
 1. **START screen:** retro artwork and a keyboard/touch-accessible start action.
 2. **Transition:** a reduced-motion-aware iris animation reveals authentication.
-3. **Authentication:** email-only signup with password/confirmation, login, recovery and relevant account-protection controls.
+3. **Authentication:** email/password signup and confirmation, login, link-based recovery, or Google sign-in with guarded consent and admission.
 4. **Authenticated area:** show the existing character or the create action; offer session and Extras/credits controls.
 5. **Creator:** proceed through the approved six stages with explicit selections.
 6. **Final Review:** inspect the draft and save it intentionally.
@@ -63,7 +63,7 @@ Exports use public project artwork and selected character data; they must not in
 | --- | --- |
 | Frontend | React, TypeScript, Vite and CSS |
 | Backend | Node.js/Express and TypeScript REST API |
-| Identity | Supabase Auth with confirmed email and guarded recovery |
+| Identity | Supabase Auth with email/password, Google OAuth and guarded link recovery |
 | Database | PostgreSQL with versioned SQL migrations, constraints and RLS |
 | Testing | Frontend/API Vitest, database pgTAP, local full-stack Playwright and Docker smoke |
 | Automation | Five path-filtered GitHub Actions workflows |
@@ -84,7 +84,7 @@ Session/recovery details: [Authentication and Recovery](auth-session-recovery.md
 
 ## Non-Goals and Future Changes
 
-The accepted MVP intentionally excludes combat, multiplayer, PDF exports, OAuth expansion, a custom administration dashboard, user-generated artwork, direct social publishing, multiple characters per account and mandatory paid cloud services.
+The current product excludes combat, multiplayer, PDF exports, a custom administration dashboard, user-generated artwork, direct social publishing, multiple characters per account and mandatory paid cloud services.
 
 Optional product expansions or operational hardening require **explicitly approved scope**, migration and backward-compatibility review as applicable, and appropriate regression checks. There is no authorization in this document to implement new features.
 
