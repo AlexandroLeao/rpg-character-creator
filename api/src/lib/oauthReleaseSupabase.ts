@@ -1,8 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
+import type { ReleaseTermsVersion } from './oauthReleaseProfile.js'
 import { OAuthExistingReceiptRequired } from './oauthReleaseBroker.js'
 import { createReleaseOAuthProviderAdapter, singleRefreshFetch } from './oauthReleaseProvider.js'
 /** Explicit review-only construction, never imported by default app. */
-export function createReleaseSupabaseOAuthAdapter(o:{supabaseOrigin:string;webOrigin:string;clientId:string;publishableKey:string;serviceKey:string;request?:typeof fetch}) {
+export function createReleaseSupabaseOAuthAdapter(o:{termsVersion?:ReleaseTermsVersion;supabaseOrigin:string;webOrigin:string;clientId:string;publishableKey:string;serviceKey:string;request?:typeof fetch}) {
  const fetcher=o.request??globalThis.fetch.bind(globalThis)
  const localFetch:typeof fetch=async(input,init)=>{const req=new Request(input,init);if(new URL(req.url).origin!==o.supabaseOrigin)throw new Error('OAuth upstream rejected');return fetcher(req,{redirect:'error',signal:AbortSignal.timeout(15000)})}
  const admin=createClient(o.supabaseOrigin,o.serviceKey,{global:{fetch:localFetch},auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})

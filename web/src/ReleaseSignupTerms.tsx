@@ -87,7 +87,7 @@ const notices = {
 } as const
 function NoticeText({language,privacyOnly=false}:{language:Language;privacyOnly?:boolean}){
  const parts=privacyOnly?notices[language].slice(4):notices[language]
- return <>{parts.map((part,i)=>'heading' in part?<h3 key={i}>{part.heading}</h3>:<p key={i}>{part.paragraph.includes("adventurefiles.suporte@gmail.com")?<>{part.paragraph.split("adventurefiles.suporte@gmail.com")[0]}<a href="mailto:adventurefiles.suporte@gmail.com">adventurefiles.suporte@gmail.com</a>.</>:part.paragraph}</p>)}<p>{language==='pt'?'Versão candidata — vigência a confirmar.':'Candidate version — effective date to be confirmed.'}</p></>
+ return <>{parts.map((part,i)=>'heading' in part?<h3 key={i}>{part.heading}</h3>:<p key={i}>{part.paragraph.includes("adventurefiles.suporte@gmail.com")?<>{part.paragraph.split("adventurefiles.suporte@gmail.com")[0]}<a href="mailto:adventurefiles.suporte@gmail.com">adventurefiles.suporte@gmail.com</a>.</>:part.paragraph}</p>)}<p>{import.meta.env.VITE_AF10_PUBLIC_RELEASE==='true'&&import.meta.env.VITE_AF10_PUBLIC_TERMS_VERSION==='af10-terms-v1'?(language==='pt'?'Versão 1 — vigência a partir da publicação.':'Version 1 — effective upon publication.'):(language==='pt'?'Versão candidata — vigência a confirmar.':'Candidate version — effective date to be confirmed.')}</p></>
 }
 export function ReleasePrivacyPage(){
  const [language,setLanguage]=useState<Language>(()=>['/privacidade','/termos','/sobre'].includes(window.location.pathname)?'pt':'en'),pt=language==='pt'

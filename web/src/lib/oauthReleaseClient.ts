@@ -1,6 +1,8 @@
 // Review-only HTTPS client; not imported by the application.
-const INTENT = 'adventure-files-af10-release-review-intent-v1'
-const VERSION = 'af10-terms-candidate-2026-11-28' // Review only; not an approved notice.
+const REVIEW_VERSION = 'af10-terms-candidate-2026-11-28'
+export const PUBLIC_TERMS_VERSION = 'af10-terms-v1'
+export const PUBLIC_WEB_ORIGIN = 'https://adventure-files-staging.vercel.app'
+export const PUBLIC_SUPABASE_ORIGIN = 'https://sehadzbpkqtycalemjrg.supabase.co'
 const TTL = 600000
 const reject = () => new Error('OAuth transaction rejected')
 const key = (s: unknown): s is string => typeof s === 'string' && /^[A-Za-z0-9_-]{43}$/.test(s)
@@ -10,7 +12,7 @@ type User = { id: string; email_confirmed_at?: string; identities?: { provider: 
 type Session = { access_token: string; refresh_token: string; user: User; expires_at?: number; provider_token?: string | null; provider_refresh_token?: string | null }
 type R<T> = { data: T; error: unknown }
 type Auth = { getSession(): Promise<R<{session: Session | null}>>; getUser(jwt?: string): Promise<R<{user: User | null}>>; setSession(tokens: {access_token: string; refresh_token: string}): Promise<R<{session: Session | null; user: User | null}>>; signOut(options: {scope: 'local'}): Promise<{error: unknown}> }
-type Options = { auth: Auth; reviewOnly: true; enabled: boolean; captchaConfigured: boolean;  origin: string; storage: Pick<Storage,'getItem'|'setItem'|'removeItem'>; request: typeof fetch; random: () => string; now?: () => number }
+type Options = { auth: Auth; reviewOnly: boolean; publicTermsVersion?:typeof PUBLIC_TERMS_VERSION; enabled: boolean; captchaConfigured: boolean;  origin: string; storage: Pick<Storage,'getItem'|'setItem'|'removeItem'>; request: typeof fetch; random: () => string; now?: () => number }
 /** Serialize review initiation across same-origin browser tabs. No fallback if the lock API is unavailable. */
 export async function withReviewBeginLock<T>(locks: Pick<LockManager,'request'> | undefined, task:()=>Promise<T>):Promise<T> {
  if(!locks||typeof locks.request!=='function')throw reject()
@@ -20,9 +22,12 @@ export async function withReviewBeginLock<T>(locks: Pick<LockManager,'request'> 
  })
 }
 export function createReleaseBrokerClient(o: Options) {
+ const publicMode=o.reviewOnly===false&&o.publicTermsVersion===PUBLIC_TERMS_VERSION&&o.origin===PUBLIC_WEB_ORIGIN
+ const VERSION=publicMode?PUBLIC_TERMS_VERSION:REVIEW_VERSION
+ const INTENT=publicMode?'adventure-files-af10-public-intent-v1':'adventure-files-af10-release-review-intent-v1'
  const now = o.now ?? Date.now
  let busy = false
- const gate = () => { const u=new URL(o.origin); if(o.reviewOnly!==true||o.enabled!==true||o.captchaConfigured!==true||u.origin!==o.origin||u.protocol!=='https:'||u.port||!u.hostname.includes('.')||/^[0-9.]+$/.test(u.hostname))throw reject() }
+ const gate = () => { const u=new URL(o.origin); if((!publicMode&&o.reviewOnly!==true)||(o.reviewOnly===true&&o.origin===PUBLIC_WEB_ORIGIN)||o.enabled!==true||o.captchaConfigured!==true||u.origin!==o.origin||u.protocol!=='https:'||u.port||!u.hostname.includes('.')||/^[0-9.]+$/.test(u.hostname))throw reject() }
  const guest = async () => { const r=await o.auth.getSession(); if(r.error||r.data.session) throw reject() }
  const verify = (u: User | null, id: string) => !!u && u.id===id && !!u.email_confirmed_at && !!u.identities?.some(i=>i.provider==='google')
  const read = () => { const raw=o.storage.getItem(INTENT); if(!raw) throw reject(); const i: unknown=JSON.parse(raw); if(!exact(i,['id','tab','deadline'])||!key(i.id)||!key(i.tab)||typeof i.deadline!=='number'||!Number.isFinite(i.deadline)||i.deadline<=now()||i.deadline>now()+TTL) throw reject(); return {id:i.id,tab:i.tab,deadline:i.deadline} }

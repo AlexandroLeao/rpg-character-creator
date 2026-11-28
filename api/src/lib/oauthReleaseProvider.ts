@@ -4,12 +4,12 @@ type Obj = Record<string, unknown>
 type Result = {data:unknown;error:unknown}
 type Store = {getItem(k:string):string|null;setItem(k:string,v:string):void;removeItem(k:string):void}
 type Client = {authorize():Promise<Result>;exchange(code:string,flowId:string):Promise<Result>;getUser(token:string):Promise<Result>;refresh?(token:string):Promise<Result>;signOut(token:string):Promise<{error:unknown}>}
-type Options = {supabaseOrigin:string;webOrigin:string;clientId:string;publishableKey:string;makeClient(storageKey:string,storage:Store):Client;record(userId:string,version:string,allowInsert:boolean):Promise<{userId:string;termsVersion:string;acceptedAt:string}>;revokeAdmission(userId:string,sessionId:string):Promise<boolean>;sessionAbsent?(userId:string,sessionId:string):Promise<boolean>;request?:typeof fetch}
+type Options = {termsVersion?:ReleaseTermsVersion;supabaseOrigin:string;webOrigin:string;clientId:string;publishableKey:string;makeClient(storageKey:string,storage:Store):Client;record(userId:string,version:string,allowInsert:boolean):Promise<{userId:string;termsVersion:string;acceptedAt:string}>;revokeAdmission(userId:string,sessionId:string):Promise<boolean>;sessionAbsent?(userId:string,sessionId:string):Promise<boolean>;request?:typeof fetch}
 const fail=()=>new Error('OAuth provider operation rejected')
 const obj=(v:unknown):v is Obj=>!!v&&typeof v==='object'&&!Array.isArray(v)
 const str=(v:unknown,max=8192):v is string=>typeof v==='string'&&v.length>0&&v.length<=max
 const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v)
-import { exactHttpsOrigin, releaseSupabaseOrigin, RELEASE_PATH } from './oauthReleaseProfile.js'
+import { exactHttpsOrigin, releaseSupabaseOrigin, RELEASE_PATH, RELEASE_TERMS_VERSION, PUBLIC_TERMS_VERSION, type ReleaseTermsVersion } from './oauthReleaseProfile.js'
 const once=(u:URL,k:string,v?:string)=>{const a=u.searchParams.getAll(k);if(a.length!==1||!a[0]||(v!==undefined&&a[0]!==v))throw fail();return a[0]}
 export function validateGoogleRedirect(status:number,raw:unknown,clientId:string,callback:string){
  if(![302,303,307,308].includes(status)||!str(raw,16384))throw fail()
@@ -51,7 +51,7 @@ export function createReleaseOAuthProviderAdapter(o:Options):PersistentOAuthAdap
   async exchange(h,code){if(!obj(h)||Object.keys(h).sort().join(',')!=='entries,flowId,storageKey'||!str(h.storageKey,256)||!str(h.flowId,256)||!str(code,512))throw fail();const s=state(h.storageKey,h.entries);try{const r=await o.makeClient(h.storageKey,s.storage).exchange(code,h.flowId);if(r.error||!obj(r.data)||!obj(r.data.session))throw fail();const t=r.data.session;if(!obj(t.user)||!uuid(t.user.id)||!str(t.access_token)||!str(t.refresh_token)||!str(t.provider_token)||typeof t.expires_at!=='number'||!Number.isFinite(t.expires_at)||(t.provider_refresh_token!==undefined&&t.provider_refresh_token!==null&&!str(t.provider_refresh_token)))throw fail();return {userId:t.user.id,access_token:t.access_token,refresh_token:t.refresh_token,provider_token:t.provider_token,...(str(t.provider_refresh_token)?{provider_refresh_token:t.provider_refresh_token}:{}),expires_at:t.expires_at}}finally{s.clear()}},
   verify,
   async revoke(s){try{const token=s.provider_refresh_token||s.provider_token;if(!str(token))return false;const r=await request('https://oauth2.googleapis.com/revoke',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({token}),redirect:'error',signal:AbortSignal.timeout(15000)});await r.body?.cancel().catch(()=>{});return r.status===200}catch{return false}},
-  record:async(id,v,allowInsert)=>{if(!uuid(id)||v!=='af10-terms-candidate-2026-11-28')throw fail();if(typeof allowInsert!=='boolean')throw fail();return o.record(id,v,allowInsert)},
+  record:async(id,v,allowInsert)=>{if(!uuid(id)||v!==(o.termsVersion??RELEASE_TERMS_VERSION)||![RELEASE_TERMS_VERSION,PUBLIC_TERMS_VERSION].some(version=>version===v))throw fail();if(typeof allowInsert!=='boolean')throw fail();return o.record(id,v,allowInsert)},
   async abandon(s,identity,persist){const x=fresh();try{
    const u=claims(s.access_token)
    // identity is a server-verified checkpoint from authenticated encrypted storage, never browser input.

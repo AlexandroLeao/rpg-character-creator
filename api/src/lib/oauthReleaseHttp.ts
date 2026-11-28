@@ -31,7 +31,7 @@ async function body(req:IncomingMessage):Promise<unknown> {
  * Never trust proxy headers. All
  * requests receive generic failures; provider credentials never reach cookies or URLs.
  * Verification budget is separate from the post-CAPTCHA authorization budget. */
-export function createReleaseOAuthHttpBoundary(o:{origin:string;broker:Broker;enabled:boolean;beginPerMinute?:number;maxInFlight?:number;now?:()=>number;hosted?:{backendOrigin:string;consumeVerification:()=>Promise<boolean>}}) {
+export function createReleaseOAuthHttpBoundary(o:{origin:string;broker:Broker;enabled:boolean;acceptNewStarts?:boolean;beginPerMinute?:number;maxInFlight?:number;now?:()=>number;hosted?:{backendOrigin:string;consumeVerification:()=>Promise<boolean>}}) {
   const u=new URL(o.origin)
   const hosted=o.hosted
   const validHttps=(x:URL,raw:string)=>x.protocol==='https:'&&x.origin===raw&&x.hostname.includes('.')&&!x.port&&!/^[0-9.]+$/.test(x.hostname)
@@ -60,6 +60,7 @@ export function createReleaseOAuthHttpBoundary(o:{origin:string;broker:Broker;en
         if(req.headers.origin!==o.origin)throw fail()
         if(req.headers['sec-fetch-site']!==undefined&&req.headers['sec-fetch-site']!=='same-origin')throw fail()
         if(path==='/api/oauth/begin'){
+          if(o.acceptNewStarts===false){response(res,503,{error:'OAuth temporarily unavailable'},{'Retry-After':'60'});return true}
           if(current)throw fail()
           const t=now();if(t<windowStart||t-windowStart>=60000){windowStart=t;count=0}
           if(count>=limit||beginActive>=concurrent){response(res,429,{error:'OAuth temporarily unavailable'},{'Retry-After':'60'});return true}

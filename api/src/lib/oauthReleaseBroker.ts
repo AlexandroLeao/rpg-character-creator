@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { createOAuthFlowCipher } from './oauthFlowCipher.js'
 import type { OAuthCaptchaResult } from './oauthCaptcha.js'
+import { RELEASE_TERMS_VERSION, PUBLIC_TERMS_VERSION, type ReleaseTermsVersion } from './oauthReleaseProfile.js'
 
 type Obj = Record<string, unknown>
 type RPC = (name: string, args: Obj) => Promise<unknown>
@@ -43,8 +44,8 @@ function receipt(v: unknown, user: string, version: string): Receipt {
 }
 /** Inert review candidate; release schema only. The provider adapter must validate the exact
  * authorize redirect, verified identity and session binding. No routes are mounted. */
-export function createReleaseOAuthBroker(o: {rpc:RPC; encryptionKey:string; adapter:PersistentOAuthAdapter; captcha:(token:unknown)=>Promise<OAuthCaptchaResult>; consumeBegin:()=>Promise<boolean>; termsVersion:'af10-terms-candidate-2026-11-28'; enabled:boolean; now?:()=>number}) {
-  if(o.termsVersion!=='af10-terms-candidate-2026-11-28') throw fail()
+export function createReleaseOAuthBroker(o: {rpc:RPC; encryptionKey:string; adapter:PersistentOAuthAdapter; captcha:(token:unknown)=>Promise<OAuthCaptchaResult>; consumeBegin:()=>Promise<boolean>; termsVersion:ReleaseTermsVersion; enabled:boolean; now?:()=>number}) {
+  if(o.termsVersion!==RELEASE_TERMS_VERSION&&o.termsVersion!==PUBLIC_TERMS_VERSION) throw fail()
   const cipher=createOAuthFlowCipher(o.encryptionKey), now=o.now??Date.now, rpc=(name:string,args:Obj)=>o.rpc('af10_release_flow_'+name,args)
   const required=async(name:string,args:Obj)=>{if(await rpc(name,args)!==true)throw fail()}
   const checkpoint=(id:string,lease:string,value:Obj)=>required('checkpoint',{p_id:id,p_lease:lease,p_payload:cipher.seal(id,value)})

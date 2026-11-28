@@ -188,3 +188,8 @@
 @media (max-height: 320px) {
   #root .release-terms-dialog .release-terms-body {margin-block: 10px;}
 }
+
+/* Public profile: use Google's dark button palette and typography; keep pixel styling elsewhere. */
+#root .release-google-button--public {background:#131314;color:#e3e3e3;border:1px solid #8e918f;border-radius:4px;font:500 14px/20px Roboto,Arial,sans-serif;padding:10px 12px;gap:10px;}
+#root .release-google-button--public:hover:not(:disabled) {border-color:#8e918f;box-shadow:none;background:#202124;}
+#root .release-google-button--public img {background:transparent;border-radius:0;}
