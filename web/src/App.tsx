@@ -503,7 +503,7 @@ function App() {
     } finally {
       setPassword('')
       setConfirmPassword('')
-        setCaptchaToken(null)
+      setCaptchaToken(null)
       if (TURNSTILE_SITE_KEY && needsCaptcha) {
         setCaptchaResetSignal((signal) => signal + 1)
       }

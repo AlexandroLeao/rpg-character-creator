@@ -18,6 +18,16 @@ import {
 
 import App from './App'
 
+// Exercise the legacy interface independently of hosted QA build variables.
+// The release suite below separately exercises CAPTCHA and release consent.
+vi.hoisted(() => {
+  vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '')
+  vi.stubEnv('VITE_AF10_RELEASE_REVIEW', 'false')
+  vi.stubEnv('VITE_AF10_GOOGLE_OAUTH', 'false')
+  vi.stubEnv('VITE_AF10_BROKER_LAB', 'false')
+  vi.stubEnv('VITE_AF10_PERSISTENT_LAB', 'false')
+})
+
 const mocks = vi.hoisted(() => ({
   onAuthStateChange: vi.fn(),
   signUpWithEmail: vi.fn(),
