@@ -53,8 +53,7 @@
   .auth-window--release-auth.auth-window--signup .auth-nav { margin-top:0; }
 }
 
-/* AF-10 final visual polish: scope changes to legal readers and Google focus.
-   Preserve the Google brand font, logo, palette and existing auth dimensions. */
+/* AF-10 final visual polish: scope changes to legal readers and Google focus. */
 #root .release-google-button:focus-visible {
   outline: 2px solid var(--auth-green);
   outline-offset: 3px;
@@ -94,10 +93,10 @@
   background: #0d2418;
   overscroll-behavior: contain;
 }
-/* Pixel headings and comfortable retro monospace for lengthy legal text. */
+/* Pixel typography across both legal readers. */
 .release-terms-dialog .release-terms-body,
 .release-public-privacy .release-terms-body {
-  font: 14px/1.75 'Courier New', Courier, monospace;
+  font: 10px/2 'Press Start 2P', monospace;
   overflow-wrap: anywhere;
   scrollbar-gutter: stable;
   scrollbar-color: #7bc56a #08150e;
@@ -142,4 +141,50 @@
   .release-terms-dialog .release-terms-body {
     margin-block: 10px;
   }
+}
+
+/* Owner-requested pixel style in isolated QA; Google brand review before public release. */
+#root .release-google-button {
+  background: #131314;
+  color: #f5efd2;
+  border: 1px solid #618b5a;
+  border-radius: 6px;
+  font: 10px/1.6 'Press Start 2P', monospace;
+}
+#root .release-google-button span {
+  font: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#root .release-google-button:hover:not(:disabled) {
+  border-color: #a4ed86;
+  box-shadow: 0 0 0 1px #a4ed86 inset;
+}
+#root .release-terms-dialog[open] {
+  width: min(520px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 16px;
+  gap: 14px;
+}
+#root .release-terms-dialog header {
+  padding: 0 4px 4px 0;
+  gap: 16px;
+}
+#root .release-terms-dialog .release-terms-body {
+  padding: 16px 18px;
+  margin: 0 4px 0 0;
+  border: 1px solid #7bc56a;
+  scrollbar-gutter: stable;
+}
+#root .release-terms-dialog .release-terms-body :is(p, a),
+#root .release-public-privacy .release-terms-body :is(p, a) {
+  font: 10px/2 'Press Start 2P', monospace;
+}
+@media (max-width: 380px) {
+  #root .release-google-button {font-size: 9px;}
+  #root .release-terms-dialog[open] {padding: 12px;gap: 10px;}
+  #root .release-terms-dialog .release-terms-body {padding: 12px;}
+}
+@media (max-height: 320px) {
+  #root .release-terms-dialog .release-terms-body {margin-block: 10px;}
 }
