@@ -1,0 +1,47 @@
+/* Local-only secondary authentication option: reuse the existing auth palette. */
+.auth-local-oauth {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--auth-border);
+}
+
+.auth-local-oauth > p:not([role]) {
+  margin: 0;
+  color: var(--auth-muted);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.auth-local-oauth__button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--auth-border);
+  border-radius: 7px;
+  background: var(--auth-surface-dark);
+  color: var(--auth-green);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  font-weight: normal;
+  line-height: 1.8;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.auth-local-oauth__button:hover:not(:disabled) {
+  border-color: var(--auth-green);
+}
+
+.auth-local-oauth__button:focus-visible {
+  outline: 2px solid var(--auth-green);
+  outline-offset: 3px;
+}
+
+.auth-local-oauth__button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}

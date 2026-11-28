@@ -23,9 +23,15 @@ import {
 import { CharacterDashboard } from './CharacterDashboard'
 import { StartScreen } from './StartScreen'
 import { SignupTerms } from './SignupTerms'
+import { LocalGoogleSignIn } from './LocalGoogleSignIn'
+import { ReleaseGoogleReview } from './ReleaseGoogleReview'
+import { ReleaseSignupTerms } from './ReleaseSignupTerms'
+import { releaseReviewRequested } from './lib/releaseReviewRuntime'
+import { brokerLabEnabled, brokerLabNotice } from './lib/brokerRuntime'
 import { TurnstileChallenge } from './TurnstileChallenge'
 
 import './App.css'
+import './ReleaseAuth.css'
 
 type Feedback = {
   kind: 'error' | 'success'
@@ -120,6 +126,17 @@ function App() {
   const [captchaResetSignal, setCaptchaResetSignal] = useState(0)
 
   const [working, setWorking] = useState(false)
+  const authWorkRef = useRef(false)
+  function beginAuthWork() {
+    if (authWorkRef.current || working) return false
+    authWorkRef.current = true
+    setWorking(true)
+    return true
+  }
+  function endAuthWork() {
+    authWorkRef.current = false
+    setWorking(false)
+  }
   const [feedback, setFeedback] = useState<Feedback>(null)
 
   /*
@@ -286,6 +303,7 @@ function App() {
    */
 
   function changeMode(nextMode: AuthMode) {
+    if (authWorkRef.current) return
     setMode(nextMode)
     setCaptchaToken(null)
     setPassword('')
@@ -309,6 +327,7 @@ function App() {
     event: FormEvent<HTMLFormElement>,
   ) {
     event.preventDefault()
+    if (authWorkRef.current || working) return
     setFeedback(null)
 
     /* A terms acknowledgement is required before sign-up. */
@@ -356,7 +375,7 @@ function App() {
       return
     }
 
-    setWorking(true)
+    if (!beginAuthWork()) return
 
     try {
       /*
@@ -552,7 +571,7 @@ function App() {
       if (TURNSTILE_SITE_KEY && needsCaptcha) {
         setCaptchaResetSignal((signal) => signal + 1)
       }
-      setWorking(false)
+      endAuthWork()
     }
   }
 
@@ -610,14 +629,8 @@ function App() {
     !session &&
     mode !== 'resetPassword'
   ) {
-    return (
-      <StartScreen
-        onStart={() => {
-          setShowLoginReveal(true)
-          setHasStarted(true)
-        }}
-      />
-    )
+    const start = <StartScreen onStart={() => { setShowLoginReveal(true); setHasStarted(true) }}/>
+    return releaseReviewRequested() ? <div className="release-start">{start}<footer className="release-home-notice"><span>{language==='pt'?'Crie personagens fictícios de RPG.':'Create fictional RPG characters.'}</span> <a href="/privacidade" lang="pt-BR">Privacidade</a> · <a href="/privacy" lang="en">Privacy</a></footer></div> : start
   }
 
   /*
@@ -636,6 +649,7 @@ function App() {
     'auth-window',
     isDashboard ? 'auth-window--dashboard' : '',
     mode === 'signUp' ? 'auth-window--signup' : '',
+    releaseReviewRequested() && !isDashboard && (mode === 'signIn' || mode === 'signUp') ? 'auth-window--release-auth' : '',
     mode === 'forgotPassword' || mode === 'verifyRecoveryCode'
       ? 'auth-window--recovery'
       : '',
@@ -885,13 +899,12 @@ function App() {
                   </>
                 )}
 
-                {mode === 'signUp' && (
-                  <SignupTerms
-                    language={language}
-                    accepted={termsAccepted}
-                    onAcceptedChange={setTermsAccepted}
-                  />
+                {mode === 'signUp' && !releaseReviewRequested() && brokerLabEnabled() && (
+                  <p className="auth-recovery-account">{brokerLabNotice(language)}</p>
                 )}
+                {mode === 'signUp' && (releaseReviewRequested() ?
+                  <ReleaseSignupTerms language={language} accepted={termsAccepted} onAcceptedChange={setTermsAccepted}/> :
+                  <SignupTerms language={language} accepted={termsAccepted} onAcceptedChange={setTermsAccepted}/>) }
 
                 {TURNSTILE_SITE_KEY &&
                   (mode === 'signIn' ||
@@ -927,6 +940,10 @@ function App() {
                     : copy.submitLabels[mode]}
                 </button>
               </form>
+
+              {(mode === 'signIn' || mode === 'signUp') && !session && (
+                releaseReviewRequested() ? <ReleaseGoogleReview key={`${mode}-${language}`} signup={mode === 'signUp'} accepted={termsAccepted} language={language} working={working} beginWork={beginAuthWork} endWork={endAuthWork} /> : <LocalGoogleSignIn key={mode} language={language} working={working} setWorking={setWorking} beginWork={beginAuthWork} endWork={endAuthWork} signupTermsAccepted={mode === 'signUp' ? termsAccepted : undefined} />
+              )}
 
               {/* ACCOUNT OPTIONS */}
 

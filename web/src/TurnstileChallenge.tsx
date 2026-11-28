@@ -61,7 +61,7 @@ function loadTurnstile(): Promise<TurnstileClient> {
 type TurnstileChallengeProps = {
   siteKey: string
   language: Language
-  action: 'signIn' | 'signUp' | 'forgotPassword' | 'deleteAccount'
+  action: 'signIn' | 'signUp' | 'forgotPassword' | 'deleteAccount' | 'adventure-google-oauth'
   resetSignal: number
   onTokenChange: (token: string | null) => void
   verified: boolean

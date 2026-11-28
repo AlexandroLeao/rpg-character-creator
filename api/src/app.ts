@@ -3,7 +3,10 @@ import cors from 'cors'
 import { characterRouter } from './routes/characters.js'
 import { accountRouter } from './routes/account.js'
 
-const app = express()
+import type { createOAuthHttpBoundary } from './lib/oauthHttpBoundary.js'
+
+export function createApp(options: { oauthLab?: ReturnType<typeof createOAuthHttpBoundary> } = {}) {
+  const app = express()
 
 const allowedOrigins = (
   process.env.CORS_ORIGIN ?? 'http://localhost:5173'
@@ -12,6 +15,14 @@ const allowedOrigins = (
   .map((origin) => origin.trim())
 
 app.disable('x-powered-by')
+
+// Explicit dependency injection only: the default exported app never mounts OAuth.
+const oauthLab = options.oauthLab
+if (oauthLab) {
+  app.use((req, res, next) => {
+    void oauthLab(req, res).then((handled) => { if (!handled) next() }).catch(next)
+  })
+}
 
 // Apply before CORS, parsing and authentication so private route errors
 // and successful responses follow the same cache policy.
@@ -68,4 +79,7 @@ const errorHandler: ErrorRequestHandler = (
 
 app.use(errorHandler)
 
-export default app
+  return app
+}
+
+export default createApp()

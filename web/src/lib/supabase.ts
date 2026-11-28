@@ -23,7 +23,8 @@ export const supabase = createClient(
       persistSession: true,
       storageKey: instanceStorageKey,
       storage: createPerTabAuthStorage(instanceStorageKey),
-      detectSessionInUrl: true,
+      // Experimental OAuth callbacks must never become automatic recovery sessions.
+      detectSessionInUrl: !['/auth/callback', '/af10/complete'].includes(window.location.pathname),
     },
   },
 )

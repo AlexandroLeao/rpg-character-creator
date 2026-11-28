@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://adventure-files-api-staging.onrender.com/api/:path*"
+      "destination": "https://af10-backend-not-configured.invalid/api/:path*"
     },
     {
       "source": "/(.*)",
@@ -54,5 +54,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/af10-google-oauth": false
+    }
+  }
 }

@@ -1,0 +1,13 @@
+// @vitest-environment jsdom
+import {afterEach,beforeEach,expect,it,vi} from 'vitest'
+import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react'
+import {LocalGoogleSignIn} from './LocalGoogleSignIn'
+const m=vi.hoisted(()=>({enabled:vi.fn(),start:vi.fn()}))
+vi.mock('./lib/brokerRuntime',()=>({brokerLabEnabled:m.enabled,brokerLabNotice:()=> 'af10-lab-v1',startBrokerFlow:m.start}))
+vi.mock('./lib/oauthLocal',()=>({oauthPreviewEnabled:()=>true,prepareGoogleOAuth:vi.fn()}))
+vi.mock('./TurnstileChallenge',()=>({TurnstileChallenge:({action,onTokenChange,resetSignal}:{action:string;onTokenChange:(t:string|null)=>void;resetSignal:number})=><div><span>{action}:{resetSignal}</span><button type="button" onClick={()=>onTokenChange('synthetic-token')}>Mock token</button><button type="button" onClick={()=>onTokenChange(null)}>Expire token</button></div>}))
+beforeEach(()=>{vi.stubEnv('VITE_AF10_PERSISTENT_LAB','true');vi.stubEnv('VITE_AF10_OAUTH_CAPTCHA_SITE_KEY','synthetic-site');m.enabled.mockReturnValue(true);m.start.mockReset().mockResolvedValue(undefined)})
+afterEach(()=>{cleanup();vi.unstubAllEnvs()})
+it('login requires dedicated CAPTCHA and terms; expiry blocks submit',async()=>{render(<LocalGoogleSignIn language="pt" working={false} setWorking={vi.fn()}/>);const b=screen.getByRole('button',{name:'Teste: entrar com Google'}) as HTMLButtonElement;expect(b.disabled).toBe(true);fireEvent.click(screen.getByRole('checkbox'));expect(b.disabled).toBe(true);fireEvent.click(screen.getByText('Mock token'));expect(b.disabled).toBe(false);fireEvent.click(screen.getByText('Expire token'));expect(b.disabled).toBe(true);fireEvent.click(screen.getByText('Mock token'));fireEvent.click(b);await waitFor(()=>expect(m.start).toHaveBeenCalledExactlyOnceWith(true,'synthetic-token'));expect(screen.getByText('adventure-google-oauth:0')).toBeTruthy();expect(b.disabled).toBe(true)})
+it('signup uses shared terms and resets challenge after failed attempt',async()=>{m.start.mockRejectedValueOnce(Error('private detail'));render(<LocalGoogleSignIn language="en" working={false} setWorking={vi.fn()} signupTermsAccepted/>);const b=screen.getByRole('button',{name:'Lab: sign up with Google'}) as HTMLButtonElement;expect(b.disabled).toBe(true);fireEvent.click(screen.getByText('Mock token'));fireEvent.click(b);await screen.findByRole('alert');expect(screen.getByText('adventure-google-oauth:1')).toBeTruthy();expect(b.disabled).toBe(true);expect(screen.queryByText('private detail')).toBeNull()})
+it('missing CAPTCHA configuration never falls back to preview',()=>{vi.stubEnv('VITE_AF10_OAUTH_CAPTCHA_SITE_KEY','');render(<LocalGoogleSignIn language="en" working={false} setWorking={vi.fn()}/>);expect(screen.queryByRole('button')).toBeNull()})

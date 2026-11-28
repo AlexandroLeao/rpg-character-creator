@@ -1,0 +1,52 @@
+/* Candidate auth only; keep existing game and dashboard layout intact. */
+.auth-shell:has(.auth-window--release-auth){padding:8px 12px;}
+.auth-window--release-auth .auth-titlebar{min-height:40px;padding:5px 12px;}
+.auth-window--release-auth .auth-content{padding:12px 16px;}
+.auth-window--release-auth .auth-form{gap:5px;}
+.auth-window--release-auth .auth-form input:not([type=checkbox]){min-height:40px;padding:8px 10px;}
+.auth-window--release-auth .auth-form button[type=submit]{min-height:44px;margin-top:4px;padding:8px;}
+.auth-window--release-auth .auth-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:8px 0 0;}
+.auth-window--release-auth .auth-nav button{min-height:40px;padding:5px 0;font-size:9px;line-height:1.6;}
+.auth-window--release-auth .auth-nav button:only-child{grid-column:1/-1;}
+.release-google{margin-top:8px;display:flex;justify-content:center;}
+#root .release-google-button,#root .release-google-button *{text-transform:none;}
+.release-google-button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:4px;font:500 14px/20px 'Google Sans',Roboto,Arial,sans-serif;}
+.release-google-button img{width:18px;height:18px;flex:0 0 18px;object-fit:contain;}
+.release-google-button:disabled{opacity:.6;}
+.release-signup-terms{gap:5px;}
+.release-terms-link{min-height:36px;padding:6px 8px;background:var(--auth-surface-dark);color:var(--auth-green);border:1px solid var(--auth-border);border-radius:6px;font:9px/1.6 'Press Start 2P',monospace;}
+.release-dialog{max-width:min(420px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);overflow:auto;padding:14px;border:2px solid #a4ed86;border-radius:10px;background:#111c15;color:#f5efd2;box-shadow:0 8px 25px #000;}
+.release-dialog::backdrop{background:rgba(0,0,0,.75);}
+.release-dialog header{display:flex;justify-content:space-between;gap:8px;align-items:center;font:11px/1.6 'Press Start 2P',monospace;}
+.release-dialog header button{min-width:40px;min-height:40px;color:#a4ed86;background:#0a130d;border:1px solid #618b5a;border-radius:5px;}
+.release-dialog-action{display:block;width:100%;min-height:44px;margin-top:10px;background:#a4ed86;color:#07120a;border:1px solid #a4ed86;border-radius:6px;font:10px/1.6 'Press Start 2P',monospace;}
+#root .release-terms-body,#root .release-terms-body *{text-transform:none;}
+.release-terms-body{max-height:min(55dvh,440px);overflow:auto;font:14px/1.55 system-ui,sans-serif;padding:6px;}
+.release-terms-body h3{color:#a4ed86;}
+#root .release-review-note{text-transform:none;font:13px/1.5 system-ui,sans-serif;}
+/* Extremely short viewports, zoom and mobile keyboards may scroll, never clip controls. */
+@media (max-height:650px){.auth-window--release-auth .auth-content{padding:8px 12px;}.auth-window--release-auth .auth-nav{margin-top:4px;}.auth-window--release-auth .auth-form{gap:4px;}.release-google{margin-top:4px;}}
+
+.release-start{min-height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#030d09;}
+.release-start .start-screen{min-height:0;}
+.release-start .start-screen__frame{width:min(100vw,calc((100dvh - 62px)*1.7778));}
+@media(orientation:portrait){.release-start .start-screen__frame{width:min(100vw,calc((100dvh - 62px)*.5625));}}
+#root .release-home-notice,#root .release-home-notice *{text-transform:none;}
+.release-home-notice{padding:6px 8px;text-align:center;font:13px/1.4 system-ui,sans-serif;color:#f5efd2;}
+.release-home-notice a,.release-terms-body a{color:#a4ed86;}
+.release-public-privacy .auth-window{max-width:700px;}
+.release-public-privacy .release-terms-body{max-height:none;padding:20px;overflow:visible;}
+
+/* Small portrait signup: recover vertical whitespace, without shrinking text,
+   fields, CAPTCHA or primary buttons. Keep overflow available for zoom/keyboard. */
+@media (max-width:380px) and (max-height:650px) {
+  .auth-shell:has(.auth-window--release-auth.auth-window--signup) { padding-block:4px; }
+  .auth-window--release-auth.auth-window--signup .auth-titlebar { padding-block:2px; }
+  .auth-window--release-auth.auth-window--signup .auth-content { padding-block:4px; }
+  .auth-window--release-auth.auth-window--signup .auth-form { gap:2px; }
+  .auth-window--release-auth.auth-window--signup .release-signup-terms { gap:3px; }
+  .auth-window--release-auth.auth-window--signup .auth-turnstile-group { gap:3px; }
+  .auth-window--release-auth.auth-window--signup .auth-form button[type=submit] { margin-top:0; }
+  .auth-window--release-auth.auth-window--signup .release-google { margin-top:3px; }
+  .auth-window--release-auth.auth-window--signup .auth-nav { margin-top:0; }
+}

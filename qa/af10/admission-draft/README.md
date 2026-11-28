@@ -1,0 +1,3 @@
+# AF-10 — CAPTCHA and session admission candidate
+
+Not activated. The server verifier is under api/src/lib; the SQL is a disposable draft, not a production migration. The nine CAPTCHA tests use injected responses; the eight database tests use actual local password sessions and synthetic OAuth claims inside PostgreSQL. No Google or Cloudflare requests. The restrictive policy protects character data, not creation of Supabase Auth identities. Real OAuth AMR, refresh, recovery, versioned terms, backend admission wiring, session lifetime, rate limits, and durable transaction design remain release gates. No hosted changes.
