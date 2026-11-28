@@ -97,4 +97,3 @@ Optional product expansions or operational hardening require **explicitly approv
 - [Architecture](architecture.md) and [data model](uml/data-model.md)
 - [Historical release decisions](free-portfolio-release.md) and [post-MVP engineering evidence](post-mvp-engineering.md)
 
-This overview describes **Adventure Files only**. Changes to independent repositories, résumés and unrelated project plans are outside its scope.

@@ -9,6 +9,7 @@ skinparam packageStyle rectangle
 actor "Guest" as Guest
 actor "Authenticated User" as User
 actor "Supabase Auth" as Auth
+actor "Google" as Google
 
 rectangle "Adventure Files" {
 
@@ -18,6 +19,7 @@ rectangle "Adventure Files" {
     usecase "Register Account" as Register
     usecase "Confirm Email" as Confirm
     usecase "Sign In" as Login
+    usecase "Sign In with Google" as GoogleLogin
     usecase "Recover Password" as Recover
     usecase "Sign Out" as Logout
 
@@ -49,6 +51,7 @@ Guest --> Language
 Guest --> Register
 Guest --> Confirm
 Guest --> Login
+Guest --> GoogleLogin
 Guest --> Recover
 
 User --> Language
@@ -80,17 +83,24 @@ ExportPortrait .> Export : <<extend>>
 Auth -- Register
 Auth -- Confirm
 Auth -- Login
+Auth -- GoogleLogin
+Google -- GoogleLogin
 Auth -- Recover
 Auth -- Logout
 Auth -- Reauthenticate
 Auth -- DeleteAccount
 
 note right of Recover
-  Request a one-time email code.
-  Verify code, account and
-  recovery session before
-  allowing a new password.
-  Reject expired or used codes.
+  Open the verified recovery email link.
+  Verify proof, account and recovery session
+  before allowing a new password.
+  Reject expired or replayed proof.
+end note
+
+note right of GoogleLogin
+  Public profile only.
+  Broker verifies consent and identity,
+  admits the session before delivery.
 end note
 
 note right of DeleteAccount
@@ -99,6 +109,8 @@ note right of DeleteAccount
   and explicit irreversible confirmation.
   Backend deletes only the authenticated
   Auth user; characters cascade through FK.
+  Google-only accounts establish a password
+  through verified recovery before deletion.
   Privileged secret never reaches browser.
 end note
 

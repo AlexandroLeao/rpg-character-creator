@@ -30,7 +30,7 @@ Start with the [project README](../README.md). This index separates active instr
 
 | Document | Purpose |
 | --- | --- |
-| [Quality engineering](quality-engineering.md) | AF-01–AF-10 delivery index, laboratory commits and follow-ups |
+| [Quality engineering](quality-engineering.md) | Accepted AF-01–AF-10 deliveries, laboratory commits and maintenance backlog |
 | [AF-10 release](af10-oauth-release.md) | Published Google sign-in, evidence, security and rollback |
 | [Post-MVP engineering](post-mvp-engineering.md) | Historical R1–R5 baseline and deferred R6 |
 | [Release and risk record](free-portfolio-release.md) | Historical MVP acceptance and free-tier risks |
