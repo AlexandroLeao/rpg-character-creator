@@ -1,5 +1,7 @@
 # Adventure Files — Session Isolation and Password Recovery
 
+> **AF-10 update (2026-11-28):** The published UX now sends a verified recovery link and instructs users to open it. The older OTP-only template and checklist below are historical, not current deployment instructions. Preserve the owner-approved link flow and guarded password update; do not switch back to manual code entry. Google-only accounts must set a password via verified recovery before deletion. See [AF-10 release record](af10-oauth-release.md) for current evidence and limitations.
+
 ## Application behavior
 
 - Authenticated Supabase sessions are stored in `sessionStorage`, per browser tab. A unique per-page Supabase instance key prevents `BroadcastChannel` events from other tabs from switching the current account; the storage adapter maps these keys to a stable per-tab session key so reloads work.

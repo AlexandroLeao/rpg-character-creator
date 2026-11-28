@@ -6,12 +6,13 @@ The application combines a React/TypeScript interface, an Express API, Supabase 
 
 **Demo:** [adventure-files-staging.vercel.app](https://adventure-files-staging.vercel.app/)  
 **Documentation:** [Engineering documentation index](docs/README.md)  
-**Project status:** Owner-accepted MVP (November 5, 2026); R1–R5 post-MVP engineering improvements merged by November 12, 2026. These dates describe recorded delivery, not a new live-site audit.
+**Project status:** Owner-accepted MVP (November 5, 2026); R1–R5 post-MVP engineering improvements merged by November 12, 2026. AF-10 Google OAuth published and owner-accepted on November 28, 2026. See the [AF-10 release record](docs/af10-oauth-release.md) for dated evidence and residual operational limits.
 
 ## Features
 
 - Portuguese and English interfaces with a minimalist pixel-art identity and responsive layouts.
 - Email/password accounts, email confirmation, password recovery, per-tab session behavior and account deletion.
+- Google sign-in (OAuth 2.0 / OpenID Connect), with terms acknowledgement, server-side admission and protected session delivery. Google-only accounts can set a password through verified email recovery before account deletion.
 - Cloudflare Turnstile integration for supported authentication flows when server-side CAPTCHA enforcement is configured.
 - Eight character classes and a six-stage creator: **Identity → Origins → Equipment → Essence → Journey → Final Review**.
 - One saved character per verified account, with owner-scoped create/update/read/delete operations.
@@ -29,12 +30,12 @@ The completed MVP excludes combat, multiplayer, multiple characters per account,
 | API | Node.js 24, Express 5, TypeScript | Authenticate Bearer tokens, validate character data and enforce account ownership |
 | Identity and data | Supabase Auth, PostgreSQL, RLS | Sessions, persistent character records and owner-restricted database policies |
 | API contract | OpenAPI 3.1 | Machine-readable HTTP operations and schemas |
-| Hosting | Vercel frontend, Render API, Supabase | Existing zero-budget demo topology; not independent staging/production stacks |
+| Hosting | Vercel frontend, Render API, Supabase | Existing free public demo topology; isolated AF-10 QA was used separately |
 | Engineering quality | Vitest, Supertest, React Testing Library, pgTAP, Playwright, Docker, GitHub Actions | Separate checks for application, database and local integration behavior |
 
 The React frontend communicates with Supabase Auth for account flows and calls the Express API for protected character operations. The API validates identity and uses user-scoped database access; privileged credentials must **never** be exposed to the browser.
 
-The frontend [Vercel rewrite](web/vercel.json) routes `/api/*` to the configured Render service, currently named `adventure-files-api-staging`. The URL names do **not** establish separate production and staging environments. More detail: [System Architecture](docs/architecture.md).
+The frontend [Vercel rewrite](web/vercel.json) routes `/api/*` to the configured Render service, currently named `adventure-files-api-staging`. The URL names do **not** establish separate production and staging environments; the original demo is the public deployment. AF-10 QA used separate infrastructure. More detail: [System Architecture](docs/architecture.md).
 
 ## Repository Structure
 
@@ -139,7 +140,7 @@ Do **not** run database reset/push commands against a hosted project or a local 
 | `DELETE` | `/api/characters/me` | Bearer token | Delete the current user's character |
 | `DELETE` | `/api/account/me` | Bearer token plus fresh verification | Delete the current account and associated character |
 
-For request schemas, status codes and authorization behavior, use the [OpenAPI 3.1 contract](api/openapi.json) and [API guide](api/README.md). Authentication signup/login/recovery are **Supabase Auth operations**, not extra Express endpoints.
+For request schemas, status codes and authorization behavior, use the [OpenAPI 3.1 contract](api/openapi.json) and [API guide](api/README.md). Email/password signup/login/recovery are **Supabase Auth operations**. Google sign-in uses a separately mounted OAuth broker (`/api/oauth/begin`, `/api/oauth/callback`, `/api/oauth/take`, `/api/oauth/ack`); see the AF-10 release record.
 
 ## CI and Verification
 
@@ -159,7 +160,7 @@ These run on matching Pull Requests and relevant pushes to `main`; a docs-only c
 
 ## Hosting and Security Boundaries
 
-The accepted demo uses Vercel Hobby, Render Free and Supabase Free. Availability, email deliverability and recovery are **best effort**; the owner accepted the absence of automatic backups for this disposable demo. The live API's post-R2 `Cache-Control: no-store` behavior still needs a separately documented **direct Render/proxy verification**. A successful CI run or Vercel status is not proof of that live-header check.
+The accepted demo uses Vercel Hobby, Render Free and Supabase Free. Availability, email deliverability and recovery are **best effort**; the owner accepted the absence of automatic backups for this disposable demo. An encrypted manual pre-AF-10 backup was verified; a separate restore was not rehearsed. The live API's post-R2 `Cache-Control: no-store` behavior still needs a separately documented **direct Render/proxy verification**. A successful CI run or Vercel status is not proof of that live-header check.
 
 Do not commit keys, access tokens, database exports or real user data. Avoid executing destructive checks against hosted accounts. Reassess rate limiting, CSP and operational controls only as a separately approved change justified by actual requirements. See the [historical release and risk record](docs/free-portfolio-release.md).
 

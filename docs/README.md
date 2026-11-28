@@ -16,6 +16,7 @@ The [root README](../README.md) is the project entry point. The documents here p
 | Customization | [Catalog](customization-catalog.md) | Approved character classes, fields, slugs and choices |
 | Architecture | [System Architecture](architecture.md) | Application boundaries, data flow, authentication and deployment |
 | Database | [Data Model](uml/data-model.md) | Entities, constraints, migration and RLS model |
+| AF-10 release | [Google OAuth release record](af10-oauth-release.md) | Published runtime, acceptance evidence, security boundaries, rollback and residual risks |
 | Auth | [Session and Password Recovery](auth-session-recovery.md) | Per-tab sessions, OTP recovery and deployment guardrails |
 | Operations history | [Release and Accepted Risk Record](free-portfolio-release.md) | Dated MVP acceptance and free-tier risks |
 | Engineering history | [Post-MVP Engineering](post-mvp-engineering.md) | R1–R5 implementation evidence, R2 pending live verification and deferred R6 |

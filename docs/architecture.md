@@ -39,7 +39,7 @@ PostgreSQL owns persistent character records, database constraints, and Row Leve
 |---|---|
 | Frontend | React + TypeScript + Vite + CSS |
 | Backend | Node.js + Express 5 + TypeScript |
-| Authentication | Supabase Auth (email/password) |
+| Authentication | Supabase Auth (email/password and broker-mediated Google OAuth) |
 | Database | Supabase PostgreSQL with Row Level Security |
 | Frontend testing | Vitest + React Testing Library |
 | API testing | Vitest + Supertest + integration/ownership checks |
@@ -97,7 +97,7 @@ The application provides file downloads.
 
 Direct social-media publishing is outside the initial scope.
 
-Google OAuth remains deferred.
+Google OAuth was deferred for the MVP and published in AF-10 on 2026-11-28. See [the AF-10 release record](af10-oauth-release.md) for the server-mediated Google flow, admission gate, terms and rollback boundaries.
 
 No sex or gender field is collected for fictional characters.
 
@@ -563,7 +563,7 @@ The [full-stack suite](../e2e/README.md) creates disposable local users, uses re
 ## 12. Architectural Decisions
 
 - **AD-01:** Separate React frontend and Express API to preserve a clear backend boundary.
-- **AD-02:** Use Supabase-managed email/password authentication; defer Google OAuth.
+- **AD-02 (historical MVP):** Use Supabase-managed email/password authentication; defer Google OAuth. Superseded for Google by the AF-10 release record; email/password remains supported.
 - **AD-03:** Enforce one private saved character per account using `UNIQUE(user_id)` and RLS.
 - **AD-04:** Use a version-controlled catalog containing eight classes and eight enumerated customization categories, without sex or gender fields.
 - **AD-05:** Use a six-stage guided creator with two fields in each of the first five stages and an exclusive Final Review stage.

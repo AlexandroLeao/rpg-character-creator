@@ -1,4 +1,6 @@
-# AF-10 — publicação: preparação, NÃO mesclar/deployar ainda
+# AF-10 — publicação: histórico da preparação
+
+> Registro histórico anterior à publicação. Em 28/11/2026 a migração e o release foram aplicados no ambiente original e o proprietário aprovou os testes. Não reexecute o SQL nem siga as antigas instruções de preparação como se estivessem pendentes. Consulte [registro vigente](../../../docs/af10-oauth-release.md).
 
 Baseline público: `d1167db0551160bdb1d29d6bb5500025e04df0fc`.
 QA aprovado: `b895037e1497d05af2d191a80da958ec4e59b533`, 34/34 testes, 4/4 suítes, deploy READY `dpl_4Sie7FA6Z83j7k7Md5pP6AFYXnW8`. Proprietário aprovou recuperação via link, cadastros, logins e interface; não repetir esses testes no QA. Versão QA congelada.
