@@ -90,8 +90,17 @@ function NoticeText({language,privacyOnly=false}:{language:Language;privacyOnly?
  return <>{parts.map((part,i)=>'heading' in part?<h3 key={i}>{part.heading}</h3>:<p key={i}>{part.paragraph.includes("adventurefiles.suporte@gmail.com")?<>{part.paragraph.split("adventurefiles.suporte@gmail.com")[0]}<a href="mailto:adventurefiles.suporte@gmail.com">adventurefiles.suporte@gmail.com</a>.</>:part.paragraph}</p>)}<p>{language==='pt'?'Versão candidata — vigência a confirmar.':'Candidate version — effective date to be confirmed.'}</p></>
 }
 export function ReleasePrivacyPage(){
- const [language,setLanguage]=useState<Language>(()=>window.location.pathname==='/privacidade'?'pt':'en'),pt=language==='pt'
- return <main className="auth-shell release-public-privacy" lang={pt?'pt-BR':'en'}><section className="auth-window"><header className="auth-titlebar"><h1 className="auth-titlebar__heading">{pt?'Privacidade':'Privacy'}</h1><nav className="auth-language" aria-label={pt?'Idioma':'Language'}><button type="button" aria-pressed={pt} onClick={()=>setLanguage('pt')}>PT</button><button type="button" aria-pressed={!pt} onClick={()=>setLanguage('en')}>EN</button></nav></header><div className="auth-content release-terms-body"><NoticeText language={language} privacyOnly/><a href="/">{pt?'Voltar ao início':'Back to home'}</a></div></section></main>
+ const [language,setLanguage]=useState<Language>(()=>['/privacidade','/termos','/sobre'].includes(window.location.pathname)?'pt':'en'),pt=language==='pt'
+ const about=['/sobre','/about'].includes(window.location.pathname),allTerms=['/termos','/terms'].includes(window.location.pathname)
+ const title=about?(pt?'Sobre Adventure Files':'About Adventure Files'):allTerms?(pt?'Termos de uso e privacidade':'Terms of use and privacy'):(pt?'Privacidade':'Privacy')
+ const reader=useRef<HTMLDivElement>(null)
+ function changeLanguage(next:Language){setLanguage(next);if(reader.current)reader.current.scrollTop=0}
+ return <main className="auth-shell release-public-privacy" lang={pt?'pt-BR':'en'}><section className="auth-window">
+ <header className="auth-titlebar"><h1 className="auth-titlebar__heading">{title}</h1><nav className="auth-language" aria-label={pt?'Idioma':'Language'}><button type="button" aria-pressed={pt} onClick={()=>changeLanguage('pt')}>PT</button><button type="button" aria-pressed={!pt} onClick={()=>changeLanguage('en')}>EN</button></nav></header>
+ <div ref={reader} className="auth-content release-terms-body" tabIndex={0} role="region" aria-label={title}>
+ {about?<><h3>Adventure Files</h3><p>{pt?'Demonstração gratuita de portfólio para criar, personalizar e exportar personagens fictícios de RPG.':'Free portfolio demonstration for creating, customizing and exporting fictional RPG characters.'}</p><p><a href={pt?'/termos':'/terms'}>{pt?'Termos de uso':'Terms of use'}</a></p><p><a href={pt?'/privacidade':'/privacy'}>{pt?'Política de privacidade':'Privacy policy'}</a></p></>:<NoticeText language={language} privacyOnly={!allTerms}/>}
+ </div><footer className="release-reader-footer"><a className="release-dialog-action" href="/">{pt?'Voltar ao início':'Back to home'}</a></footer>
+ </section></main>
 }
 export function ReleaseSignupTerms({language,accepted,onAcceptedChange}:{language:Language;accepted:boolean;onAcceptedChange:(v:boolean)=>void}){
  const modal=useRef<HTMLDialogElement>(null),pt=language==='pt'

@@ -10,8 +10,8 @@
 .auth-window--release-auth .auth-nav button:only-child{grid-column:1/-1;}
 .release-google{margin-top:8px;display:flex;justify-content:center;}
 #root .release-google-button,#root .release-google-button *{text-transform:none;}
-.release-google-button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:4px;font:500 14px/20px 'Google Sans',Roboto,Arial,sans-serif;}
-.release-google-button img{width:18px;height:18px;flex:0 0 18px;object-fit:contain;}
+.release-google-button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;background:#131314;color:#e3e3e3;border:1px solid #8e918f;border-radius:4px;font:500 14px/20px 'Google Sans',Roboto,Arial,sans-serif;}
+.release-google-button img{width:18px;height:18px;flex:0 0 18px;object-fit:contain;background:#fff;border-radius:50%;}
 .release-google-button:disabled{opacity:.6;}
 .release-signup-terms{gap:5px;}
 .release-terms-link{min-height:36px;padding:6px 8px;background:var(--auth-surface-dark);color:var(--auth-green);border:1px solid var(--auth-border);border-radius:6px;font:9px/1.6 'Press Start 2P',monospace;}
@@ -27,15 +27,17 @@
 /* Extremely short viewports, zoom and mobile keyboards may scroll, never clip controls. */
 @media (max-height:650px){.auth-window--release-auth .auth-content{padding:8px 12px;}.auth-window--release-auth .auth-nav{margin-top:4px;}.auth-window--release-auth .auth-form{gap:4px;}.release-google{margin-top:4px;}}
 
-.release-start{min-height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#030d09;}
-.release-start .start-screen{min-height:0;}
-.release-start .start-screen__frame{width:min(100vw,calc((100dvh - 62px)*1.7778));}
-@media(orientation:portrait){.release-start .start-screen__frame{width:min(100vw,calc((100dvh - 62px)*.5625));}}
-#root .release-home-notice,#root .release-home-notice *{text-transform:none;}
-.release-home-notice{padding:6px 8px;text-align:center;font:13px/1.4 system-ui,sans-serif;color:#f5efd2;}
-.release-home-notice a,.release-terms-body a{color:#a4ed86;}
-.release-public-privacy .auth-window{max-width:700px;}
-.release-public-privacy .release-terms-body{max-height:none;padding:20px;overflow:visible;}
+.release-terms-body a{color:#a4ed86;}
+/* Bounded legal reader: header and return action stay visible. */
+.auth-shell.release-public-privacy{box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:12px;align-items:center;}
+.release-public-privacy .auth-window{box-sizing:border-box;width:min(700px,100%);max-width:700px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;}
+.release-public-privacy .auth-titlebar{flex:0 0 auto;min-height:44px;}
+.release-public-privacy .auth-titlebar__heading{overflow-wrap:anywhere;}
+.release-public-privacy .release-terms-body{box-sizing:border-box;flex:1 1 auto;min-height:0;max-height:none;padding:clamp(12px,3vw,20px);overflow:auto;overscroll-behavior:contain;}
+.release-reader-footer{flex:0 0 auto;padding:8px 16px 12px;border-top:1px solid var(--auth-border);}
+.release-reader-footer .release-dialog-action{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin:0;padding:8px;}
+.release-terms-body:focus-visible,.release-reader-footer a:focus-visible{outline:2px solid #a4ed86;outline-offset:-2px;}
+@media(max-height:320px){.release-public-privacy .auth-window{max-height:none;}.release-public-privacy .release-terms-body{max-height:55dvh;}}
 
 /* Small portrait signup: recover vertical whitespace, without shrinking text,
    fields, CAPTCHA or primary buttons. Keep overflow available for zoom/keyboard. */

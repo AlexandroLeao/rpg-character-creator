@@ -630,7 +630,7 @@ function App() {
     mode !== 'resetPassword'
   ) {
     const start = <StartScreen onStart={() => { setShowLoginReveal(true); setHasStarted(true) }}/>
-    return releaseReviewRequested() ? <div className="release-start">{start}<footer className="release-home-notice"><span>{language==='pt'?'Crie personagens fictícios de RPG.':'Create fictional RPG characters.'}</span> <a href="/privacidade" lang="pt-BR">Privacidade</a> · <a href="/privacy" lang="en">Privacy</a></footer></div> : start
+    return start
   }
 
   /*
