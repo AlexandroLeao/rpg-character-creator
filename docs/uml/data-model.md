@@ -1,5 +1,7 @@
 # Adventure Files — Data Model
 
+> **AF-10 extension:** the character ownership relationship below remains in force. The published OAuth admission profile adds seven internal RLS tables without direct anon/authenticated DML grants and a restrictive admission policy alongside the four owner policies. The [release record](../af10-oauth-release.md) documents the manually applied SQL, security boundaries and migration-history limitation. This diagram represents the character domain, not the full OAuth schema.
+
 **Scope:** Adventure Files PostgreSQL schema, ownership policies and approved character data contract. Historical hosted checks below do not prove the state of any different database. See the [documentation index](../README.md).
 
 - **Project:** Adventure Files

@@ -1,185 +1,95 @@
 # Adventure Files
 
-**Adventure Files** is a bilingual, retro-styled full-stack web application for creating, saving, editing and exporting fictional RPG characters. It is a **character creator, not a playable game**.
+A bilingual, retro-styled full-stack web application for creating, managing and exporting fictional RPG characters. Adventure Files is a character creator, not a playable game.
 
-The application combines a React/TypeScript interface, an Express API, Supabase authentication and PostgreSQL storage with Row Level Security (RLS).
-
-**Demo:** [adventure-files-staging.vercel.app](https://adventure-files-staging.vercel.app/)  
-**Documentation:** [Engineering documentation index](docs/README.md)  
-**Project status:** Owner-accepted MVP (November 5, 2026); R1–R5 post-MVP engineering improvements merged by November 12, 2026. AF-10 Google OAuth published and owner-accepted on November 28, 2026. See the [AF-10 release record](docs/af10-oauth-release.md) for dated evidence and residual operational limits.
+[Live demo](https://adventure-files-staging.vercel.app/) · [Documentation](docs/README.md) · [API reference](api/openapi.json) · [Quality engineering](docs/quality-engineering.md)
 
 ## Features
 
-- Portuguese and English interfaces with a minimalist pixel-art identity and responsive layouts.
-- Email/password accounts, email confirmation, password recovery, per-tab session behavior and account deletion.
-- Google sign-in (OAuth 2.0 / OpenID Connect), with terms acknowledgement, server-side admission and protected session delivery. Google-only accounts can set a password through verified email recovery before account deletion.
-- Cloudflare Turnstile integration for supported authentication flows when server-side CAPTCHA enforcement is configured.
-- Eight character classes and a six-stage creator: **Identity → Origins → Equipment → Essence → Journey → Final Review**.
-- One saved character per verified account, with owner-scoped create/update/read/delete operations.
-- Browser-generated **PNG Story/Status (1080 × 1920)** and **PNG Portrait (1080 × 1350)** exports from saved character data.
-- Accessible keyboard interactions, reduced-motion-aware transitions and an authenticated Extras/credits panel.
-- Automated frontend, API, database-security, container-smoke and isolated full-stack browser checks.
+- Portuguese and English interfaces, responsive pixel-art design and keyboard support.
+- Email/password authentication, email confirmation, link-based password recovery and Google sign-in with consent and server-side session admission.
+- Eight character classes and a six-stage creator: Identity, Origins, Equipment, Essence, Journey and Final Review.
+- One saved character per verified account, with owner-scoped read, create, edit and delete operations.
+- Browser-generated PNG exports: Story/Status (1080 × 1920) and Portrait (1080 × 1350).
+- Verified self-service account deletion and Cloudflare Turnstile for configured authentication flows.
 
-The completed MVP excludes combat, multiplayer, multiple characters per account, PDF export and direct social publishing. The approved detailed requirements and catalogs remain in [System Requirements](docs/requirements.md) and [Customization Catalog](docs/customization-catalog.md).
+## Technology stack
 
-## Architecture
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite 8, CSS |
+| Backend | Node.js 24, Express 5, TypeScript, REST, OpenAPI 3.1 |
+| Identity and data | Supabase Auth, OAuth 2.0 / OpenID Connect, PostgreSQL, RLS |
+| Automated checks | Vitest, React Testing Library, Supertest, pgTAP, Playwright, ESLint |
+| Delivery | GitHub Actions, Docker, Vercel, Render, Supabase |
 
-| Layer | Implementation | Responsibility |
-| --- | --- | --- |
-| Frontend | React 19, TypeScript, Vite 8 | UI, local draft, Supabase browser auth and browser PNG exports |
-| API | Node.js 24, Express 5, TypeScript | Authenticate Bearer tokens, validate character data and enforce account ownership |
-| Identity and data | Supabase Auth, PostgreSQL, RLS | Sessions, persistent character records and owner-restricted database policies |
-| API contract | OpenAPI 3.1 | Machine-readable HTTP operations and schemas |
-| Hosting | Vercel frontend, Render API, Supabase | Existing free public demo topology; isolated AF-10 QA was used separately |
-| Engineering quality | Vitest, Supertest, React Testing Library, pgTAP, Playwright, Docker, GitHub Actions | Separate checks for application, database and local integration behavior |
+The React client uses Supabase Auth and calls Express for protected character operations. The API verifies identity and accesses PostgreSQL with user-scoped authorization; database RLS independently restricts ownership. The published Google flow uses a separate server-side broker. See [architecture](docs/architecture.md) and the [OAuth release record](docs/af10-oauth-release.md).
 
-The React frontend communicates with Supabase Auth for account flows and calls the Express API for protected character operations. The API validates identity and uses user-scoped database access; privileged credentials must **never** be exposed to the browser.
+## Quality engineering
 
-The frontend [Vercel rewrite](web/vercel.json) routes `/api/*` to the configured Render service, currently named `adventure-files-api-staging`. The URL names do **not** establish separate production and staging environments; the original demo is the public deployment. AF-10 QA used separate infrastructure. More detail: [System Architecture](docs/architecture.md).
+In addition to the application's standard checks, the project includes separately versioned QA and engineering laboratories: Jira/Kanban, Postman and Postman CLI, BDD/Cucumber/Gherkin, Playwright across Chromium, Firefox and WebKit, Cypress, advanced SQL, OWASP ZAP, and Java/Maven/Selenium/JUnit.
 
-## Repository Structure
+These are isolated deliveries with dated test evidence, not additional production dependencies. Newman was evaluated and is not the selected runner. The [quality engineering index](docs/quality-engineering.md) identifies exact commits, results and limitations for all ten roadmap stages.
 
-```text
-.github/workflows/        Path-filtered frontend, API, database, E2E and Docker checks
-api/                      Express API, OpenAPI contract, server tests and Dockerfile
-docs/                     Requirements, architecture, UX, release history and engineering roadmap
-e2e/                      Isolated local full-stack Playwright suite
-supabase/                 SQL migrations, database security tests and local CLI config
-web/                      React app, UI tests, static assets and Vercel configuration
-README.md                 Project entry point
-```
+## Getting started
 
-## Local Development
-
-**Prerequisites:** Node.js 24, npm and Git; a configured Supabase project for normal development. Local Supabase security/E2E suites additionally require Docker and the Supabase CLI.
-
-### 1. Configure the API
+Prerequisites: Node.js 24, npm, Git and a configured disposable Supabase environment. For isolated database and browser checks, also install Docker and the Supabase CLI.
 
 From the repository root:
 
 ```bash
-cd api
-npm ci
-cp .env.example .env
+npm ci --prefix api
+npm ci --prefix web
+cp api/.env.example api/.env
+cp web/.env.example web/.env.local
 ```
 
-Configure `api/.env` using the [API example](api/.env.example). These values belong **only to the server**:
+Configure the ignored environment files using the [API setup](api/README.md) and [frontend setup](web/README.md). Use only a disposable development project; never expose server secrets in frontend variables or commit credentials.
 
-```dotenv
-PORT=3000
-CORS_ORIGIN=http://localhost:5173
-SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_PUBLIC_KEY
-# Required only for server-side account deletion; never expose to the frontend.
-SUPABASE_SECRET_KEY=sb_secret_YOUR_SERVER_ONLY_KEY
-```
-
-Use actual credentials in your ignored local `.env` file, **never in commits or screenshots**. The admin key is not needed for ordinary character CRUD; without it, the account-deletion endpoint is unavailable by design.
-
-Start the API from `api/`:
+Start the API and frontend in separate terminals:
 
 ```bash
-npm run dev
+npm run dev --prefix api
+npm run dev --prefix web
 ```
 
-### 2. Configure the frontend
+Open http://localhost:5173. Vite proxies API requests to port 3000. The default local profile supports email/password; the public OAuth profile is separately configured and must not be enabled against production for local development. See [authentication and recovery](docs/auth-session-recovery.md).
 
-In another terminal, from the repository root:
-
-```bash
-cd web
-npm ci
-cp .env.example .env.local
-```
-
-Set frontend-visible values in `web/.env.local`:
-
-```dotenv
-VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_PUBLIC_KEY
-VITE_TURNSTILE_SITE_KEY=YOUR_PUBLIC_TURNSTILE_SITE_KEY
-```
-
-The Turnstile site key is public configuration. Set it only for a hostname authorized in Cloudflare; when Supabase CAPTCHA enforcement is active, corresponding frontend support and approved origins are required. **Never put `SUPABASE_SECRET_KEY`, SMTP passwords or other privileged credentials in `VITE_*` variables.**
-
-Start the frontend from `web/`:
-
-```bash
-npm run dev
-```
-
-Vite normally serves port **5173** and proxies `/api` to `http://127.0.0.1:3000` during development. In Codespaces, a separate forwarded port may be selected. See the [web guide](web/README.md) for that configuration.
-
-### 3. Run applicable checks
+## Testing
 
 ```bash
 npm test --prefix web
 npm run lint --prefix web
 npm run build --prefix web
-
 npm test --prefix api
 npm run lint --prefix api
 npm run build --prefix api
 ```
 
-Other validation is intentionally separate:
+Additional checks: [database/pgTAP](supabase/README.md), [local full-stack Playwright](e2e/README.md), and [API Docker smoke](api/README.md#optional-docker-smoke). Use disposable data only. Five path-filtered GitHub Actions workflows cover frontend, API, database, browser and container checks; these do not automatically run the independent QA laboratories.
 
-- [Supabase database tests](supabase/README.md) require an isolated local Supabase/PostgreSQL stack.
-- [Full-stack Playwright](e2e/README.md) uses a disposable local Auth/database stack and real browser flows.
-- [API Docker smoke](api/README.md) checks a local, non-root API container without hosted credentials.
+## Repository layout
 
-Do **not** run database reset/push commands against a hosted project or a local database with valuable data solely to follow this README.
+```text
+.github/workflows/   CI workflows
+api/                Express API, contract and tests
+docs/               Product and engineering documentation
+e2e/                Local full-stack Playwright suite
+qa/                 AF-10 release and review artifacts
+supabase/           Database migrations and tests
+web/                React application and tests
+```
 
-## HTTP API
+AF-02–AF-09 laboratory files remain in their original versioned branches; their canonical links are in the [quality engineering index](docs/quality-engineering.md).
 
-| Method | Route | Authentication | Purpose |
-| --- | --- | --- | --- |
-| `GET` | `/api/health` | Public | Health response |
-| `GET` | `/api/characters/me` | Bearer token | Read the current user's character |
-| `PUT` | `/api/characters/me` | Bearer token | Create or update the current user's character |
-| `DELETE` | `/api/characters/me` | Bearer token | Delete the current user's character |
-| `DELETE` | `/api/account/me` | Bearer token plus fresh verification | Delete the current account and associated character |
+## Deployment and limitations
 
-For request schemas, status codes and authorization behavior, use the [OpenAPI 3.1 contract](api/openapi.json) and [API guide](api/README.md). Email/password signup/login/recovery are **Supabase Auth operations**. Google sign-in uses a separately mounted OAuth broker (`/api/oauth/begin`, `/api/oauth/callback`, `/api/oauth/take`, `/api/oauth/ack`); see the AF-10 release record.
+The public demo uses Vercel Hobby, Render Free and Supabase Free. Service names containing “staging” do not establish separate production and staging environments. Availability, email delivery and recovery are best effort. The accepted November 28, 2026 OAuth release and outstanding operational/security work are documented in [release evidence](docs/af10-oauth-release.md) and [quality engineering](docs/quality-engineering.md). Historical tests are not a guarantee of current production security or uptime.
 
-## CI and Verification
+## Author and license
 
-The repository defines **five path-filtered GitHub Actions workflows**:
-
-| Workflow | Triggered by changes to | Scope |
-| --- | --- | --- |
-| [Frontend](.github/workflows/frontend.yml) | `web/**` and its workflow | Vitest, ESLint and build |
-| [API](.github/workflows/api.yml) | `api/**` and its workflow | Vitest/Supertest, ESLint and build |
-| [Database](.github/workflows/database.yml) | `supabase/**` and its workflow | Local Supabase migrations and pgTAP |
-| [Full-stack E2E](.github/workflows/full-stack-e2e.yml) | `web/**`, `api/**`, `supabase/**`, `e2e/**` and its workflow | Playwright Chromium against disposable local services |
-| [API Docker](.github/workflows/api-docker.yml) | `api/**` and its workflow | Container build and credential-free HTTP smoke |
-
-These run on matching Pull Requests and relevant pushes to `main`; a docs-only change outside those paths does not match their configured path filters. No combined workflow, public-site penetration test or full WCAG conformance certification is claimed.
-
-**Dated verification baseline (November 12, 2026):** separate applicable CI runs recorded **183 frontend tests**, **133 API tests** (plus two opt-in integration tests skipped), **39 pgTAP assertions** and **3 Playwright scenarios**, along with a successful API Docker smoke. These results are **historical**, across different runs, and do not guarantee the current production state. Evidence and limitations: [Post-MVP Engineering](docs/post-mvp-engineering.md).
-
-## Hosting and Security Boundaries
-
-The accepted demo uses Vercel Hobby, Render Free and Supabase Free. Availability, email deliverability and recovery are **best effort**; the owner accepted the absence of automatic backups for this disposable demo. An encrypted manual pre-AF-10 backup was verified; a separate restore was not rehearsed. The live API's post-R2 `Cache-Control: no-store` behavior still needs a separately documented **direct Render/proxy verification**. A successful CI run or Vercel status is not proof of that live-header check.
-
-Do not commit keys, access tokens, database exports or real user data. Avoid executing destructive checks against hosted accounts. Reassess rate limiting, CSP and operational controls only as a separately approved change justified by actual requirements. See the [historical release and risk record](docs/free-portfolio-release.md).
-
-## Documentation and Project Scope
-
-- [Documentation index](docs/README.md) — ownership and authoritative sources
-- [Project Overview](docs/project-overview.md) and [System Requirements](docs/requirements.md)
-- [Product Experience](docs/product-experience.md) and [Customization Catalog](docs/customization-catalog.md)
-- [Architecture](docs/architecture.md) and [Data Model](docs/uml/data-model.md)
-- [Authentication and Recovery](docs/auth-session-recovery.md)
-- [Post-MVP Engineering](docs/post-mvp-engineering.md) and [Release Record](docs/free-portfolio-release.md)
-- [API](api/README.md), [Frontend](web/README.md), [Database](supabase/README.md) and [E2E](e2e/README.md) guides
-
-This documentation applies to **`AlexandroLeao/rpg-character-creator` exclusively**. Engineering work belonging to other repositories is not part of the Adventure Files roadmap.
-
-## Credits and License
-
-Created by **Alexandro Milhomes Leão**. Original pixel-art illustrations were refined with AI assistance; the interface takes inspiration from classic games and computer systems without claiming affiliation with the referenced franchises.
+Created by **Alexandro Milhomes Leão**. Original pixel-art illustrations were refined with AI assistance; the project is independent of referenced game franchises.
 
 [GitHub](https://github.com/AlexandroLeao) · [Support](mailto:adventurefiles.suporte@gmail.com)
 
-No repository-wide open-source license is declared here. Check the individual dependencies and assets before assuming permission to reuse any material.
+No repository-wide open-source license is declared. Check individual dependency and asset licenses before reuse.

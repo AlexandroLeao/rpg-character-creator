@@ -1,5 +1,7 @@
 # Adventure Files — Isolated Full-Stack Playwright
 
+This is the standard Chromium suite. The separately accepted [AF-05 cross-browser laboratory](https://github.com/AlexandroLeao/rpg-character-creator/tree/4c7df471e00be9b1f5936e884d0e83db560d8e5f/docs/qa/af05) exercised Chromium, Firefox and WebKit against the pre-OAuth baseline; see [quality engineering](../docs/quality-engineering.md). It is not part of this workflow and has not been rerun against AF-10.
+
 This separate test package uses Playwright Chromium, the real Vite frontend, compiled Express API, and a disposable local Supabase Auth/PostgreSQL stack. It does not use hosted Vercel/Render/Supabase or modify production authentication/CAPTCHA. The Playwright version is pinned within this repository's `e2e/package.json` and lockfile. Existing web Vitest, API Vitest/Supertest, API Docker and pgTAP workflows remain independent.
 
 ## Run locally

@@ -2,7 +2,7 @@
 
 This directory contains the Node.js 24, Express 5 and TypeScript API for Adventure Files. It validates Supabase Auth Bearer tokens, enforces per-user character access and delegates persistent storage to PostgreSQL with Row Level Security (RLS).
 
-**API contract:** [OpenAPI 3.1](openapi.json). **Architecture:** [System Architecture](../docs/architecture.md). The OpenAPI file documents the existing HTTP contract; the implementation remains the runtime source of truth. There is no Swagger UI or application-owned signup/login endpoint.
+**API contract:** [OpenAPI 3.1](openapi.json). **Architecture:** [System Architecture](../docs/architecture.md). The OpenAPI file documents the existing HTTP contract; the implementation remains the runtime source of truth. There is no Swagger UI. The standard server does not mount OAuth; the published Google broker is documented in [OAuth broker reference](../docs/oauth-broker.md).
 
 ## Requirements and Setup
 
@@ -15,8 +15,9 @@ From the repository root:
 cd api
 npm ci
 cp .env.example .env
-npm run dev
 ```
+
+After configuring the ignored environment file below, run `npm run dev`.
 
 Edit the ignored `api/.env` file:
 
@@ -55,7 +56,7 @@ In Google Cloud Shell or Codespaces, allow the specific forwarded frontend origi
 
 The [middleware](src/middleware/requireAuth.ts) validates each Bearer access token through Supabase Auth, rejects unconfirmed accounts, and derives the user identity from the authenticated token—not from a request-supplied user ID. Character database operations use a user-scoped Supabase client so RLS enforces row ownership.
 
-Supabase Auth handles signup, sign-in, confirmation and recovery **outside** this Express router. This API does not store passwords or implement its own password-reset token system.
+Supabase Auth handles email/password signup, sign-in, confirmation and recovery **outside** this Express router. The explicit public entrypoint mounts the separate browser-mediated Google broker; see [OAuth broker reference](../docs/oauth-broker.md). This API does not store passwords or implement its own password-reset token system.
 
 ### Character Payload and Validation
 
@@ -89,7 +90,7 @@ Run from `api/`:
 | `npm test` | Standard Vitest/Supertest tests, including bounded OpenAPI regression checks |
 | `npm run lint` | ESLint |
 | `npm run build` | TypeScript compilation to `dist/` |
-| `npm start` | Start previously compiled `dist/server.js` |
+| `npm start` | Start previously compiled `dist/server.js` (standard profile; public release uses `dist/publicServer.js`) |
 | `npx vitest run src/openapi.test.ts` | Focused specification tests |
 
 Two additional local Auth/Express integration tests are **opt-in**. With an isolated Supabase CLI stack running, from `api/`:
