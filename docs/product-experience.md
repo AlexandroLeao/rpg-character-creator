@@ -395,12 +395,11 @@ The account and character creation experiences must remain separate.
 
 The registration form contains:
 
-- Display name.
 - Email.
 - Password.
 - Confirm password.
 
-Do not request unnecessary personal information.
+Do not request unnecessary personal information. No account display name is required. Email/password registration includes the bilingual terms and privacy acknowledgement specified in [FR-02](requirements.md#31-start-screen-and-authentication).
 
 ### 6.3. Actions
 
@@ -418,6 +417,10 @@ Registration uses the same retro window, dark background, typography, palette, a
 Switching between sign-in and registration must not introduce an unrelated visual style.
 
 The PT/EN selector remains available.
+
+### 6.5. Google sign-in (AF-10)
+
+The published authentication profile also offers Google sign-in on the sign-in and signup screens. Use the approved consent and admission flow; keep existing email/password access and the surrounding retro visual design. See [AF-10 release](af10-oauth-release.md) for the approved feature and limits.
 
 ## 7. Screen D — Password Recovery
 
@@ -441,7 +444,7 @@ The interface should remain simple and consistent with the other authentication 
 
 After authentication, the application checks whether the account already owns a character.
 
-If no character exists, the interface shows the uppercase "MY CHARACTER" / "MEU PERSONAGEM" header and the PT/EN selector, followed only by two actions: Create Character and Sign Out.
+If no character exists, the interface shows the uppercase "MY CHARACTER" / "MEU PERSONAGEM" header and the PT/EN selector, followed by Create Character, Extras, Delete Account and Sign Out, in that order (FR-35).
 
 No explanatory empty-state paragraphs or duplicate page headings are displayed.
 

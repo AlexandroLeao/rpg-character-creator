@@ -73,7 +73,7 @@ Each user can access only their own data.
 | ID | Requirement |
 |---|---|
 | FR-01 | The first public screen displays the Adventure Files title, original pixel-art adventure artwork, and a blinking "PRESS START" prompt. Authentication fields are not displayed on this screen. |
-| FR-02 | Registration collects an email, password, and password confirmation. Unnecessary personal information is not requested. A bilingual, expandable Terms of Use and Privacy Notice is presented exclusively during signup; the terms checkbox starts unchecked and must be accepted before the frontend submits. |
+| FR-02 | Registration collects an email, password, and password confirmation. Unnecessary personal information is not requested. For the ordinary email/password signup flow, a bilingual, expandable Terms of Use and Privacy Notice is presented during signup; the terms checkbox starts unchecked and must be accepted before the frontend submits. The separate Google flow uses the approved AF-10 consent policy. |
 | FR-03 | Supabase Auth manages registration, password storage, email confirmation, and authentication sessions. Protected character operations require an authorized session. |
 | FR-04 | Users can sign in and sign out. Authentication failures display safe, generic messages that do not disclose whether an account exists. |
 | FR-05 | Password recovery uses the authentication provider's managed recovery flow. The request screen provides neutral feedback regardless of whether the email is registered. |
@@ -138,7 +138,7 @@ The primary experience follows this order:
 
 1. Adventure Files start screen.
 2. Retro transition into authentication.
-3. Sign in or create account.
+3. Sign in or create an account using email/password, or use the published Google sign-in profile.
 4. Email verification or password recovery when required.
 5. Authenticated character area.
 6. Six-stage character creation or saved-character dashboard.
@@ -675,6 +675,6 @@ Requirements should remain synchronized with:
 
 Changes to established scope should be reviewed before implementation.
 
-The six-stage creator and both PNG formats remain implemented. The November 2–3 local and feature-branch verification is historical. The owner accepted the MVP November 5 and closed [release issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24) and [bounded security follow-up #31](https://github.com/AlexandroLeao/rpg-character-creator/issues/31). The November 12 post-MVP cycle R1–R5 added no-store/log hygiene, OpenAPI, local Docker and isolated Playwright without changing the product requirements. Latest applicable CI passed 183 frontend, 133 API, 39 pgTAP and 3 full-stack browser scenarios plus a separate Docker smoke; see [engineering evidence](./post-mvp-engineering.md). R2 hosted header verification remains pending; optional R6 is not a release blocker.
+The six-stage creator and both PNG formats remain implemented. The November 2–3 local and feature-branch verification is historical. The owner accepted the MVP November 5 and closed [release issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24) and [bounded security follow-up #31](https://github.com/AlexandroLeao/rpg-character-creator/issues/31). The November 12 post-MVP cycle R1–R5 added no-store/log hygiene, OpenAPI, local Docker and isolated Playwright without changing the product requirements. The dated November 12 baseline CI passed 183 frontend, 133 API, 39 pgTAP and 3 full-stack browser scenarios plus a separate Docker smoke; see [engineering evidence](./post-mvp-engineering.md). R2 hosted header verification remains pending; optional R6 is not a release blocker.
 
 Adventure Files should prioritize a complete, secure, accessible, and visually coherent character-creation experience over unnecessary feature expansion.

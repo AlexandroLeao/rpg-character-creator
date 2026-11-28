@@ -2,7 +2,7 @@
 
 **Document scope:** The implemented full-stack architecture of `AlexandroLeao/rpg-character-creator`. Recorded status and historical checks below are dated snapshots, not a new deployment audit. See the [documentation index](README.md).
 
-- **Status:** Completed, owner-accepted portfolio MVP on `main` (application baseline `32bb63d`, November 5, 2026). Hosted authentication/CAPTCHA, deletion/re-registration, cross-account isolation and desktop/mobile QA were owner-reported as passed. Release acceptance and the free-tier recovery trade-off are documented in closed [Issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24); bounded security follow-up [#31](https://github.com/AlexandroLeao/rpg-character-creator/issues/31) is also closed.
+- **Historical MVP status:** Completed, owner-accepted portfolio MVP on `main` (application baseline `32bb63d`, November 5, 2026). Hosted authentication/CAPTCHA, deletion/re-registration, cross-account isolation and desktop/mobile QA were owner-reported as passed. Release acceptance and the free-tier recovery trade-off are documented in closed [Issue #24](https://github.com/AlexandroLeao/rpg-character-creator/issues/24); bounded security follow-up [#31](https://github.com/AlexandroLeao/rpg-character-creator/issues/31) is also closed.
 - **Product name:** Adventure Files
 - **Linked specs:** [Requirements](./requirements.md), [Catalog](./customization-catalog.md), [Product Experience](./product-experience.md).
 
@@ -58,11 +58,11 @@ PNG exports are generated client-side from the authorized saved character using 
 
 1. **Public entry:** The Adventure Files start screen displays the title, original responsive pixel-art illustration, and blinking "PRESS START" prompt. A retro iris transition reveals authentication.
 2. **Registration:** The user provides an email, password, and password confirmation. Supabase Auth manages account creation and email verification.
-3. **Session:** The application resolves authentication state. An account without a saved character can enter the creator; an account with a saved character enters My Character.
+3. **Session:** The application resolves authentication state. The public AF-10 profile also supports Google sign-in via the broker; see [OAuth release](af10-oauth-release.md). An account without a saved character can enter the creator; an account with a saved character enters My Character.
 4. **Character creation:** Identity → Origins → Equipment → Essence → Journey → Final Review.
 5. **Explicit save:** The sixth stage displays the complete draft and saves only after user confirmation.
 6. **Returning user:** My Character displays the saved character with editing, deletion, export, and sign-out actions.
-7. **Password recovery:** The application uses Supabase Auth's managed recovery flow and safe feedback.
+7. **Password recovery:** The application uses Supabase Auth's managed email-link recovery and safe feedback.
 8. **Export:** The browser generates the selected PNG file locally from the authorized saved character record.
 
 ### 3.1. Approved Six-Stage Creator

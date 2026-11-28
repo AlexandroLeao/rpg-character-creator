@@ -4,7 +4,7 @@
 **MVP accepted:** November 5, 2026  
 **Scope:** Adventure Files application and its zero-budget demonstration environment
 
-This document preserves the original MVP release decisions and **dated evidence**. It is **not** a checklist of currently incomplete launch gates. Later engineering improvements are documented in [Post-MVP Engineering](post-mvp-engineering.md).
+This document preserves the original MVP release decisions and **dated evidence**. It is **not** a checklist of currently incomplete launch gates. Later engineering improvements are documented in [Post-MVP Engineering](post-mvp-engineering.md) and the [AF-10 release](af10-oauth-release.md), which supersedes OTP-only recovery and the original authentication scope.
 
 ## Released Product Scope
 

@@ -1,6 +1,6 @@
 # Adventure Files — Supabase Database and RLS
 
-> **AF-10 extension (2026-11-28):** the published OAuth admission schema was applied manually via reviewed SQL, not registered as a Supabase CLI migration. The commands below exercise the versioned baseline only. See [current release and rollback](../docs/af10-oauth-release.md) and [schema reconciliation follow-up](../docs/quality-engineering.md#open-engineering-work). Never reapply the production rehearsal SQL or use hosted reset/push to reconcile history.
+> **AF-10 extension (2026-11-28):** the published OAuth admission schema was applied manually via reviewed SQL, not registered as a Supabase CLI migration. The commands below exercise the versioned baseline only. See [current release and rollback](../docs/af10-oauth-release.md) and [schema reconciliation follow-up](../docs/quality-engineering.md#maintenance-backlog-post-acceptance). Never reapply the production rehearsal SQL or use hosted reset/push to reconcile history.
 
 The database schema lives in version-controlled SQL migrations. This guide documents **Adventure Files database security and local verification only**. See the [documentation index](../docs/README.md) for the full project map. Do not introduce untracked hosted schema changes; reconcile the separately reviewed AF-10 release before provisioning an equivalent environment.
 

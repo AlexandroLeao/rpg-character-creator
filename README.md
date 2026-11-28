@@ -29,7 +29,7 @@ The React client uses Supabase Auth and calls Express for protected character op
 
 In addition to the application's standard checks, the project includes separately versioned QA and engineering laboratories: Jira/Kanban, Postman and Postman CLI, BDD/Cucumber/Gherkin, Playwright across Chromium, Firefox and WebKit, Cypress, advanced SQL, OWASP ZAP, and Java/Maven/Selenium/JUnit.
 
-These are isolated deliveries with dated test evidence, not additional production dependencies. Newman was evaluated and is not the selected runner. The [quality engineering index](docs/quality-engineering.md) identifies exact commits, results and limitations for all ten roadmap stages.
+These are isolated deliveries with dated test evidence, not additional production dependencies. Newman was evaluated and is not the selected runner. All ten roadmap stages have recorded scoped acceptance. The [quality engineering index](docs/quality-engineering.md) identifies exact commits, results and limitations.
 
 ## Getting started
 
@@ -84,7 +84,7 @@ AF-02–AF-09 laboratory files remain in their original versioned branches; thei
 
 ## Deployment and limitations
 
-The public demo uses Vercel Hobby, Render Free and Supabase Free. Service names containing “staging” do not establish separate production and staging environments. Availability, email delivery and recovery are best effort. The accepted November 28, 2026 OAuth release and outstanding operational/security work are documented in [release evidence](docs/af10-oauth-release.md) and [quality engineering](docs/quality-engineering.md). Historical tests are not a guarantee of current production security or uptime.
+The public demo uses Vercel Hobby, Render Free and Supabase Free. Service names containing “staging” do not establish separate production and staging environments. Availability, email delivery and recovery are best effort. The accepted November 28, 2026 OAuth release and deferred operational/security maintenance are documented in [release evidence](docs/af10-oauth-release.md) and [quality engineering](docs/quality-engineering.md). Historical tests are not a guarantee of current production security or uptime.
 
 ## Author and license
 
